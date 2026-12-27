@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="dr-header">
+    <div class="dr-header-inner">
+      <a href="{{ '/' | relative_url }}" class="dr-brand">
+        <span class="dr-brand-accent">THREAT</span>BRIEF
+      </a>
+      <nav class="dr-nav">
+        <a href="{{ '/' | relative_url }}">Latest</a>
+        <a href="#archive">CISA KEV</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dr-container">
+    {{ content }}
+  </main>
+
+  <footer class="dr-footer">
+    <div class="dr-container">
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Automated Daily Threat Intelligence</p>
+    </div>
+  </footer>
+</body>
+</html>
