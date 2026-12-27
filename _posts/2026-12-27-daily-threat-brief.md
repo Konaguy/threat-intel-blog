@@ -2,7 +2,7 @@
 layout: post
 title: "CISA KEV Briefing - December 27, 2026"
 date: 2026-12-27
-categories: [cve, threat-intel]
+categories: [cisa-kev, vulnerabilities, cloud-ai]
 ---
 
 ### Executive Summary
