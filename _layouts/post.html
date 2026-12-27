@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="dr-article">
+  <div class="dr-article-header">
+    {% if page.categories %}
+      <span class="dr-tag">{{ page.categories | first | upcase }}</span>
+    {% else %}
+      <span class="dr-tag">THREAT INTEL</span>
+    {% endif %}
+    <h1 class="dr-article-title">{{ page.title }}</h1>
+    <div class="dr-meta">
+      <span>Published {{ page.date | date: "%B %d, %Y" }}</span>
+      <span>&middot;</span>
+      <span>Automated CISA KEV Analysis</span>
+    </div>
+  </div>
+
+  <div class="dr-article-body">
+    {{ content }}
+  </div>
+
+  <div class="dr-article-footer">
+    <a href="{{ '/' | relative_url }}" class="dr-back-link">&larr; Back to All Briefings</a>
+  </div>
+</article>
