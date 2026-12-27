@@ -1,3 +1,5 @@
 title: "Daily Threat Intelligence Brief"
-description: "Automated daily cybersecurity vulnerability and threat analysis."
-theme: minima
+description: "Automated CISA KEV & Active Vulnerability Analysis"
+baseurl: "/threat-intel-blog"
+url: "https://konaguy.github.io"
+markdown: kramdown
