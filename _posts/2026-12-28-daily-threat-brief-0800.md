@@ -1,0 +1,60 @@
+---
+layout: post
+title: "Critical RCE Flaws Hammer Enterprise Message Brokers, AI Sandboxes, and PSA Platforms as CISA Expands KEV Catalog"
+date: 2026-12-28
+categories: [cisa-kev, vulnerabilities, cloud-ai, ai-cybersecurity]
+---
+
+### Executive Summary
+A wave of high-impact zero-day and unauthenticated remote code execution vulnerabilities has hit core infrastructure components, including Apache ActiveMQ, HaloPSA, and Cacti, forcing emergency outages across managed service providers and enterprise environments. Concurrently, an intrusion into Mistral AI's cloud execution sandboxes highlights expanding attack surfaces in agentic development platforms. Security teams must aggressively patch edge appliances, review message broker WebSocket configurations, and implement strict least-privilege sandboxing controls for AI-driven development tools.
+
+### Top 20 CISA KEV Vulnerability Breakdown
+
+| CVE ID | Vendor / Product | Criticality | Known Ransomware Use | Required Action | Remediation / Fix | Due Date |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [CVE-2026-156442](https://nvd.nist.gov/vuln/detail/CVE-2026-156442) | Quantum / CatDV | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Quantum CatDV Downloads](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv) | 2026-12-26 |
+| [CVE-2026-156441](https://nvd.nist.gov/vuln/detail/CVE-2026-156441) | Quantum / CatDV | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Quantum CatDV Downloads](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv) | 2026-12-26 |
+| [CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | Six Apart / Movable Type | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Six Apart Advisory](https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html) | 2026-12-26 |
+| [CVE-2026-144980](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) | Six Apart / Movable Type | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Six Apart Advisory](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html) | 2026-12-26 |
+| [CVE-2026-138442](https://nvd.nist.gov/vuln/detail/CVE-2026-138442) | ServiceNow / AI Platform | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [ServiceNow KB3241765](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765) | 2026-12-25 |
+| [CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | Apple / iOS and iPadOS | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apple Support 150281](https://support.apple.com/en-us/150281) | 2026-12-25 |
+| [CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) | Acronis / Backup | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Acronis Security Advisory SEC-12765](https://security-advisory.acronis.com/advisories/SEC-12765) | 2027-01-01 |
+| [CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) | Acronis / Backup | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Acronis Security Advisory SEC-12778](https://security-advisory.acronis.com/advisories/SEC-12778) | 2027-01-01 |
+| [CVE-2026-146888](https://nvd.nist.gov/vuln/detail/CVE-2026-146888) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146879](https://nvd.nist.gov/vuln/detail/CVE-2026-146879) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146868](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) | Mitel / MiCollab and MiVoice | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146859](https://nvd.nist.gov/vuln/detail/CVE-2026-146859) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146857](https://nvd.nist.gov/vuln/detail/CVE-2026-146857) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-155117](https://nvd.nist.gov/vuln/detail/CVE-2026-155117) | Mitel / MiCollab | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-155111](https://nvd.nist.gov/vuln/detail/CVE-2026-155111) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-155112](https://nvd.nist.gov/vuln/detail/CVE-2026-155112) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Mitel Advisory MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-151754](https://nvd.nist.gov/vuln/detail/CVE-2026-151754) | Barracuda Networks / Email Security Gateway | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Barracuda Trust Advisory](https://trust.barracuda.com/security/cve-2026-151754) | 2026-12-20 |
+| [CVE-2026-154269](https://nvd.nist.gov/vuln/detail/CVE-2026-154269) | Drupal / Core | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Drupal Security Advisory SA-CORE-2026-020](https://www.drupal.org/sa-core-2026-020) | 2026-12-20 |
+| [CVE-2026-133146](https://nvd.nist.gov/vuln/detail/CVE-2026-133146) | Ping Identity / PingAM | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Ping Identity Advisory](https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments) | 2026-12-20 |
+| [CVE-2022-32793](https://nvd.nist.gov/vuln/detail/CVE-2022-32793) | Apple / Multiple Products | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apple Support HT213345](https://support.apple.com/en-us/HT213345) | 2026-12-19 |
+
+### Breaking Threat News
+* **Academic Publisher Springer Nature Disrupted by Christmas Eve Cyberattack:** Springer Nature took critical digital platforms and internal systems offline following a security breach detected on December 24th, impacting publishing workflows [Read more](https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/).
+* **Vodafone UK Data Breach Exposes Customer Banking Details:** Vodafone confirmed a security incident affecting under 25,000 UK customers, potentially leaking sensitive personal data, bank account numbers, and partial payment card info [Read more](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/).
+* **Rogers Communications Warns Customers of Internal System Breach:** Canadian telecom giant Rogers issued security alerts after unauthorized actors accessed an internal database containing customer subscription and account data [Read more](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/).
+* **Critical Cacti Flaw Permits Unauthenticated Admin Creation:** A routing flaw in specific Nginx and PHP-FPM configurations allows unauthenticated attackers to provision permanent administrator accounts on Cacti network monitoring servers [Read more](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html).
+* **Mistral AI Confirms Intrusion into Vibe Development Sandboxes:** Attackers accessed temporary cloud workspaces used by Mistral's Vibe assistant in early November, leaving potential exposure of customer source code and secrets unresolved [Read more](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html).
+* **Critical Apache ActiveMQ Flaw Enables Unauthenticated RCE:** ActiveMQ Classic message brokers with active WebSocket connectors are vulnerable to unauthenticated remote code execution, prompting emergency patches in versions 5.19.13 and 6.4.1 [Read more](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html).
+* **HaloPSA Emergency Outage Follows Public No-Login Exploit Chain:** Halo took its entire hosted PSA platform offline after researchers published working proof-of-concept exploit code enabling unauthenticated remote code execution against HaloPSA servers [Read more](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html).
+* **Terminal Vim Vulnerability Executes Code on File Open:** A newly disclosed flaw allows terminal Vim to execute operating system commands upon opening a crafted text file, bypassing strict modeline limitations [Read more](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html).
+
+### Defender Takeaways
+* **Audit Edge Messaging and PSA Platforms:** Immediately verify patch levels and internet exposure for Apache ActiveMQ, HaloPSA, and Cacti instances. Disable exposed WebSocket connectors or self-service registration endpoints if patching is delayed.
+* **Isolate and Rotate AI Sandbox Secrets:** For organizations utilizing AI developer assistants and cloud sandboxes (such as Mistral Vibe), treat environment variables, API keys, and source code repositories handled within these tools as potentially compromised and execute mass credential rotations.
+* **Enforce Strict Input Validation on Reverse Proxies:** Review Nginx-to-PHP routing configurations to ensure proper file existence validation (`try_files` or equivalent checks) prevents routing bypasses that lead to administrative account creation.
+
+### AI & Agentic Threat Deep Dive
+
+**Threat Mapping:** MITRE ATLAS: **TA0001 / T0059** (Compromise Infrastructure / Exploit Public-Facing Application) | OWASP Top 10 for LLM Applications: **LLM06: Excessive Agency** & **LLM10: Model Supply Chain / Unsafe Sandbox Execution**
+
+**Technical Attack Vector:**
+Cloud-based AI developer sandboxes (such as Mistral AI's Vibe workspaces) provide ephemeral environments where autonomous agents or AI assistants execute code, run terminal tasks, and process proprietary source code. If these sandboxes lack strict micro-segmentation, proper cgroup limits, or unprivileged container boundaries, an intruder who breaches the execution runner can pivot to underlying host infrastructure, access persistent volumes containing cross-customer source code, or harvest dynamic API secrets and service principal tokens provisioned for agentic tool use.
+
+**Engineering Mitigations:**
+1. **Ephemeral Sandbox Hardening & Least-Privilege Execution:** Ensure all AI coding agents and execution environments operate inside strongly isolated, single-use microVMs (e.g., Firecracker) with zero network persistence, read-only root filesystems, and dropped Linux capabilities.
+2. **Non-Human Identity (NHI) Credential Scoping:** Restrict secrets and API tokens injected into AI development sandboxes to short-lived, narrow-scope tokens with strict expiration times and domain-restricted egress firewalls to prevent lateral exfiltration.
