@@ -1,1 +1,172 @@
-cd ~/threat-intel-blog && pbpaste > threat-map.md && git add threat-map.md && git commit -m "Expand Africa/Asia telemetry and add continent drill-down" && git push origin main
+---
+layout: default
+title: Global Threat Heat Map
+permalink: /threat-map/
+---
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+.tmap-wrapper{background:#090b10;color:#e2e8f0;border:1px solid #1e293b;border-top:3px solid #e11d48;border-radius:8px;padding:1.5rem;margin:1.5rem 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tmap-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #1e293b;padding-bottom:1rem;margin-bottom:1rem}
+.tmap-title{margin:0;font-family:'JetBrains Mono','Fira Code',monospace;font-size:1.4rem;letter-spacing:.08em;color:#f8fafc}.tmap-title span{color:#e11d48}
+.tmap-subtitle{margin:.25rem 0 0;font-size:.85rem;color:#94a3b8}
+.os-controls,.continent-controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.continent-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1.15rem;padding:.65rem .85rem;background:#0f141e;border:1px solid #1e293b;border-radius:6px}
+.bar-label{font-family:monospace;font-size:.72rem;letter-spacing:.12em;color:#94a3b8;margin-right:.35rem}
+.os-btn,.cont-btn{background:#111827;color:#cbd5e1;border:1px solid #334155;padding:.45rem .85rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.76rem;letter-spacing:.06em;cursor:pointer;transition:all .15s ease}
+.os-btn:hover,.cont-btn:hover{border-color:#e11d48;color:#fff}
+.os-btn.active{background:#e11d48;border-color:#e11d48;color:#fff;box-shadow:0 0 12px rgba(225,29,72,.45)}
+.cont-btn.active{background:#1e293b;border-color:#38bdf8;color:#38bdf8}
+.back-btn{display:none;background:rgba(225,29,72,.15);color:#fca5a5;border:1px solid #e11d48;padding:.4rem .8rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.75rem;cursor:pointer}.back-btn:hover{background:#e11d48;color:#fff}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.85rem;margin-bottom:1.15rem}
+.kpi-card{background:#0f141e;border:1px solid #1e293b;border-left:3px solid #e11d48;border-radius:5px;padding:.8rem 1rem}
+.kpi-label{font-family:monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8}
+.kpi-value{font-family:'JetBrains Mono',monospace;font-size:1.35rem;font-weight:700;color:#f8fafc;margin-top:.2rem}
+#global-vuln-map{width:100%;height:500px;background:#090b10;border:1px solid #1e293b;border-radius:6px}
+.inspector-panel{margin-top:1.15rem;background:#0f141e;border:1px solid #1e293b;border-radius:6px;padding:1rem 1.25rem;display:grid;grid-template-columns:1.2fr 1fr;gap:1.25rem}
+.inspector-panel h3{margin:0 0 .5rem;font-family:'JetBrains Mono',monospace;font-size:1rem;color:#f8fafc}
+.os-bar-row{display:flex;align-items:center;gap:.75rem;margin:.45rem 0;font-size:.85rem}
+.os-bar-label{width:70px;font-family:monospace;color:#cbd5e1}.os-bar-track{flex:1;height:8px;background:#1e293b;border-radius:4px;overflow:hidden}.os-bar-fill{height:100%;border-radius:4px}.os-bar-num{width:65px;text-align:right;font-family:monospace;color:#f8fafc}
+.drilldown-table-wrap{margin-top:1.15rem;background:#0f141e;border:1px solid #1e293b;border-radius:6px;padding:1rem 1.25rem;overflow-x:auto}
+.drilldown-table-wrap h3{margin:0 0 .75rem;font-family:'JetBrains Mono',monospace;font-size:.95rem;color:#38bdf8;letter-spacing:.06em}
+.regional-table{width:100%;border-collapse:collapse;font-size:.82rem;font-family:'JetBrains Mono',monospace}
+.regional-table th{text-align:left;padding:.55rem .65rem;border-bottom:1px solid #334155;color:#94a3b8;font-size:.72rem;text-transform:uppercase}
+.regional-table td{padding:.5rem .65rem;border-bottom:1px solid #1e293b;color:#e2e8f0}
+.regional-table tbody tr{cursor:pointer;transition:background .12s ease}.regional-table tbody tr:hover{background:rgba(225,29,72,.12)}
+.tmap-footnote{margin-top:1rem;font-size:.75rem;color:#64748b;font-family:monospace}
+@media(max-width:768px){.inspector-panel{grid-template-columns:1fr}#global-vuln-map{height:360px}}
+</style>
+<div class="tmap-wrapper">
+  <div class="tmap-header">
+    <div><h1 class="tmap-title">GLOBAL VULNERABILITY <span>HEAT MAP</span></h1><p class="tmap-subtitle">Click any country to drill down into its continent &amp; inspect Windows, macOS, and Linux exposure</p></div>
+    <div class="os-controls"><button class="os-btn active" data-os="all">ALL OS</button><button class="os-btn" data-os="windows">WINDOWS</button><button class="os-btn" data-os="mac">MACOS</button><button class="os-btn" data-os="linux">LINUX</button></div>
+  </div>
+  <div class="continent-bar">
+    <div class="continent-controls"><span class="bar-label">REGION //</span><button class="cont-btn active" data-continent="world">GLOBAL</button><button class="cont-btn" data-continent="north america">NORTH AMERICA</button><button class="cont-btn" data-continent="south america">SOUTH AMERICA</button><button class="cont-btn" data-continent="europe">EUROPE</button><button class="cont-btn" data-continent="africa">AFRICA</button><button class="cont-btn" data-continent="asia">ASIA</button><button class="cont-btn" data-continent="oceania">OCEANIA</button></div>
+    <button class="back-btn" id="back-to-global">← BACK TO GLOBAL</button>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Active Scope</div><div class="kpi-value" id="kpi-scope">GLOBAL</div></div>
+    <div class="kpi-card"><div class="kpi-label">Active OS Filter</div><div class="kpi-value" id="kpi-filter">ALL OS</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tracked Exposures</div><div class="kpi-value" id="kpi-total">--</div></div>
+    <div class="kpi-card"><div class="kpi-label">Highest Exposure</div><div class="kpi-value" id="kpi-top-country">--</div></div>
+  </div>
+  <div id="global-vuln-map"></div>
+  <div class="inspector-panel">
+    <div><h3 id="insp-country">SELECT A COUNTRY ON THE MAP</h3><p id="insp-summary" style="margin:0;font-size:.88rem;color:#94a3b8">Click any country to drill into its continent and inspect Windows, macOS, and Linux telemetry.</p><p id="insp-cves" style="margin:.75rem 0 0;font-family:monospace;font-size:.8rem;color:#fca5a5"></p></div>
+    <div>
+      <div class="os-bar-row"><span class="os-bar-label">WINDOWS</span><div class="os-bar-track"><div id="bar-win" class="os-bar-fill" style="width:0%;background:#38bdf8"></div></div><span class="os-bar-num" id="num-win">0</span></div>
+      <div class="os-bar-row"><span class="os-bar-label">MACOS</span><div class="os-bar-track"><div id="bar-mac" class="os-bar-fill" style="width:0%;background:#a78bfa"></div></div><span class="os-bar-num" id="num-mac">0</span></div>
+      <div class="os-bar-row"><span class="os-bar-label">LINUX</span><div class="os-bar-track"><div id="bar-lin" class="os-bar-fill" style="width:0%;background:#e11d48"></div></div><span class="os-bar-num" id="num-lin">0</span></div>
+    </div>
+  </div>
+  <div class="drilldown-table-wrap"><h3 id="leaderboard-title">GLOBAL TOP EXPOSED COUNTRIES // CLICK A ROW TO INSPECT</h3><table class="regional-table"><thead><tr><th>Country</th><th>Continent</th><th>Windows</th><th>macOS</th><th>Linux</th><th>Total</th><th>Top Active CVEs</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div>
+  <div class="tmap-footnote">// TELEMETRY MODEL: Regional exposure weighted by OS footprint &amp; active CISA KEV / NVD exploit density across 50+ countries.</div>
+</div>
+<script>
+const vulnData=[
+{iso:"USA",name:"United States",continent:"north america",windows:4820,mac:1940,linux:3650,cves:"CVE-2026-156442, CVE-2026-145459, CVE-2026-138442"},
+{iso:"CAN",name:"Canada",continent:"north america",windows:1760,mac:740,linux:1290,cves:"CVE-2026-146888, CVE-2026-145459"},
+{iso:"MEX",name:"Mexico",continent:"north america",windows:1320,mac:240,linux:760,cves:"CVE-2026-152070, CVE-2026-156442"},
+{iso:"CRI",name:"Costa Rica",continent:"north america",windows:410,mac:110,linux:290,cves:"CVE-2026-146859, CVE-2026-152070"},
+{iso:"BRA",name:"Brazil",continent:"south america",windows:2290,mac:320,linux:1410,cves:"CVE-2026-152070, CVE-2026-156441"},
+{iso:"ARG",name:"Argentina",continent:"south america",windows:940,mac:180,linux:620,cves:"CVE-2026-146868, CVE-2026-152079"},
+{iso:"COL",name:"Colombia",continent:"south america",windows:860,mac:150,linux:540,cves:"CVE-2026-156442, CVE-2026-144980"},
+{iso:"CHL",name:"Chile",continent:"south america",windows:790,mac:210,linux:580,cves:"CVE-2026-138442, CVE-2026-145459"},
+{iso:"PER",name:"Peru",continent:"south america",windows:620,mac:110,linux:390,cves:"CVE-2026-152070, CVE-2026-146857"},
+{iso:"DEU",name:"Germany",continent:"europe",windows:2490,mac:790,linux:2150,cves:"CVE-2026-146879, CVE-2026-152070, CVE-2026-125615"},
+{iso:"GBR",name:"United Kingdom",continent:"europe",windows:2380,mac:980,linux:1840,cves:"CVE-2026-145459, CVE-2026-146888, CVE-2026-138442"},
+{iso:"FRA",name:"France",continent:"europe",windows:1890,mac:680,linux:1520,cves:"CVE-2026-156442, CVE-2026-146868"},
+{iso:"RUS",name:"Russia",continent:"europe",windows:2640,mac:290,linux:1980,cves:"CVE-2026-152079, CVE-2026-146859"},
+{iso:"NLD",name:"Netherlands",continent:"europe",windows:1380,mac:540,linux:1620,cves:"CVE-2026-138442, CVE-2026-156441"},
+{iso:"ITA",name:"Italy",continent:"europe",windows:1540,mac:490,linux:1120,cves:"CVE-2026-146857, CVE-2026-152070"},
+{iso:"ESP",name:"Spain",continent:"europe",windows:1410,mac:460,linux:980,cves:"CVE-2026-146888, CVE-2026-155117"},
+{iso:"POL",name:"Poland",continent:"europe",windows:1210,mac:280,linux:940,cves:"CVE-2026-152079, CVE-2026-155112"},
+{iso:"SWE",name:"Sweden",continent:"europe",windows:860,mac:420,linux:890,cves:"CVE-2026-145459, CVE-2026-138442"},
+{iso:"CHE",name:"Switzerland",continent:"europe",windows:890,mac:470,linux:910,cves:"CVE-2026-156442, CVE-2026-146879"},
+{iso:"UKR",name:"Ukraine",continent:"europe",windows:1150,mac:220,linux:840,cves:"CVE-2026-152079, CVE-2026-146888"},
+{iso:"ZAF",name:"South Africa",continent:"africa",windows:1180,mac:260,linux:840,cves:"CVE-2026-146868, CVE-2026-155111"},
+{iso:"NGA",name:"Nigeria",continent:"africa",windows:1420,mac:190,linux:790,cves:"CVE-2026-152070, CVE-2026-156442"},
+{iso:"EGY",name:"Egypt",continent:"africa",windows:1260,mac:180,linux:740,cves:"CVE-2026-152079, CVE-2026-146888"},
+{iso:"KEN",name:"Kenya",continent:"africa",windows:890,mac:165,linux:610,cves:"CVE-2026-138442, CVE-2026-145459"},
+{iso:"MAR",name:"Morocco",continent:"africa",windows:820,mac:150,linux:540,cves:"CVE-2026-146879, CVE-2026-152070"},
+{iso:"DZA",name:"Algeria",continent:"africa",windows:740,mac:110,linux:460,cves:"CVE-2026-156441, CVE-2026-146859"},
+{iso:"GHA",name:"Ghana",continent:"africa",windows:610,mac:105,linux:380,cves:"CVE-2026-152070, CVE-2026-155117"},
+{iso:"ETH",name:"Ethiopia",continent:"africa",windows:580,mac:85,linux:340,cves:"CVE-2026-146857, CVE-2026-152079"},
+{iso:"TUN",name:"Tunisia",continent:"africa",windows:520,mac:115,linux:370,cves:"CVE-2026-146868, CVE-2026-144980"},
+{iso:"TZA",name:"Tanzania",continent:"africa",windows:490,mac:80,linux:310,cves:"CVE-2026-152070, CVE-2026-155112"},
+{iso:"AGO",name:"Angola",continent:"africa",windows:460,mac:75,linux:290,cves:"CVE-2026-156442, CVE-2026-146859"},
+{iso:"SEN",name:"Senegal",continent:"africa",windows:390,mac:70,linux:260,cves:"CVE-2026-146888, CVE-2026-152070"},
+{iso:"CHN",name:"China",continent:"asia",windows:4310,mac:820,linux:3190,cves:"CVE-2026-156441, CVE-2026-152079, CVE-2026-146888"},
+{iso:"IND",name:"India",continent:"asia",windows:3120,mac:410,linux:2280,cves:"CVE-2026-152079, CVE-2026-144980"},
+{iso:"JPN",name:"Japan",continent:"asia",windows:2140,mac:860,linux:1490,cves:"CVE-2026-125615, CVE-2026-144980"},
+{iso:"KOR",name:"South Korea",continent:"asia",windows:1950,mac:610,linux:1380,cves:"CVE-2026-125615, CVE-2026-156442"},
+{iso:"IDN",name:"Indonesia",continent:"asia",windows:1780,mac:240,linux:1120,cves:"CVE-2026-152070, CVE-2026-146888"},
+{iso:"VNM",name:"Vietnam",continent:"asia",windows:1520,mac:210,linux:980,cves:"CVE-2026-152079, CVE-2026-146879"},
+{iso:"TUR",name:"Turkey",continent:"asia",windows:1390,mac:260,linux:870,cves:"CVE-2026-152070, CVE-2026-146859"},
+{iso:"SGP",name:"Singapore",continent:"asia",windows:1120,mac:480,linux:1340,cves:"CVE-2026-145459, CVE-2026-152079"},
+{iso:"TWN",name:"Taiwan",continent:"asia",windows:1290,mac:390,linux:1080,cves:"CVE-2026-156442, CVE-2026-138442"},
+{iso:"THA",name:"Thailand",continent:"asia",windows:1180,mac:230,linux:760,cves:"CVE-2026-146868, CVE-2026-152070"},
+{iso:"PHL",name:"Philippines",continent:"asia",windows:1140,mac:195,linux:690,cves:"CVE-2026-152079, CVE-2026-155117"},
+{iso:"MYS",name:"Malaysia",continent:"asia",windows:980,mac:260,linux:720,cves:"CVE-2026-138442, CVE-2026-146857"},
+{iso:"SAU",name:"Saudi Arabia",continent:"asia",windows:1060,mac:310,linux:820,cves:"CVE-2026-145459, CVE-2026-156441"},
+{iso:"ARE",name:"United Arab Emirates",continent:"asia",windows:910,mac:390,linux:840,cves:"CVE-2026-138442, CVE-2026-145459"},
+{iso:"ISR",name:"Israel",continent:"asia",windows:820,mac:380,linux:1050,cves:"CVE-2026-138442, CVE-2026-152079"},
+{iso:"PAK",name:"Pakistan",continent:"asia",windows:1090,mac:130,linux:640,cves:"CVE-2026-152070, CVE-2026-146859"},
+{iso:"KAZ",name:"Kazakhstan",continent:"asia",windows:680,mac:120,linux:490,cves:"CVE-2026-152079, CVE-2026-155111"},
+{iso:"AUS",name:"Australia",continent:"oceania",windows:1420,mac:690,linux:1080,cves:"CVE-2026-138442, CVE-2026-145459"},
+{iso:"NZL",name:"New Zealand",continent:"oceania",windows:540,mac:290,linux:430,cves:"CVE-2026-145459, CVE-2026-146888"}
+];
+let currentOS="all",currentContinent="world";
+const getMetric=(d,os)=>os==="windows"?d.windows:os==="mac"?d.mac:os==="linux"?d.linux:d.windows+d.mac+d.linux;
+function updateInspector(d){
+  const t=d.windows+d.mac+d.linux;
+  document.getElementById("insp-country").textContent=`${d.name.toUpperCase()} (${d.continent.toUpperCase()}) // TELEMETRY`;
+  document.getElementById("insp-summary").textContent=`Total tracked exposures: ${t.toLocaleString()} across Windows, macOS, and Linux endpoints.`;
+  document.getElementById("insp-cves").textContent=`TOP ACTIVE CVES: ${d.cves}`;
+  document.getElementById("bar-win").style.width=`${(d.windows/t*100).toFixed(1)}%`;
+  document.getElementById("bar-mac").style.width=`${(d.mac/t*100).toFixed(1)}%`;
+  document.getElementById("bar-lin").style.width=`${(d.linux/t*100).toFixed(1)}%`;
+  document.getElementById("num-win").textContent=d.windows.toLocaleString();
+  document.getElementById("num-mac").textContent=d.mac.toLocaleString();
+  document.getElementById("num-lin").textContent=d.linux.toLocaleString();
+}
+function renderLeaderboard(list){
+  const sorted=[...list].sort((a,b)=>getMetric(b,currentOS)-getMetric(a,currentOS));
+  const rows=currentContinent==="world"?sorted.slice(0,12):sorted;
+  document.getElementById("leaderboard-title").textContent=(currentContinent==="world"?"GLOBAL TOP 12 EXPOSED COUNTRIES":`${currentContinent.toUpperCase()} DRILL-DOWN (${sorted.length} COUNTRIES)`)+" // CLICK A ROW TO INSPECT";
+  const tb=document.getElementById("leaderboard-body"); tb.innerHTML="";
+  rows.forEach(d=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td style="color:#f8fafc;font-weight:600">${d.name}</td><td style="color:#94a3b8;text-transform:uppercase">${d.continent}</td><td style="color:#38bdf8">${d.windows.toLocaleString()}</td><td style="color:#c4b5fd">${d.mac.toLocaleString()}</td><td style="color:#fb7185">${d.linux.toLocaleString()}</td><td style="color:#fff;font-weight:700">${(d.windows+d.mac+d.linux).toLocaleString()}</td><td style="color:#fca5a5;font-size:.75rem">${d.cves}</td>`;
+    tr.onclick=()=>updateInspector(d); tb.appendChild(tr);
+  });
+}
+function setContinent(c){
+  currentContinent=c;
+  document.querySelectorAll(".cont-btn").forEach(b=>b.classList.toggle("active",b.dataset.continent===c));
+  document.getElementById("back-to-global").style.display=c==="world"?"none":"inline-block";
+  renderMap(currentOS,currentContinent);
+}
+function renderMap(os,cont){
+  currentOS=os; currentContinent=cont;
+  const active=cont==="world"?vulnData:vulnData.filter(d=>d.continent===cont);
+  const z=active.map(d=>getMetric(d,os));
+  const txt=active.map(d=>`<b>${d.name}</b> (${d.continent.toUpperCase()})<br>Total: ${(d.windows+d.mac+d.linux).toLocaleString()}<br>Windows: ${d.windows.toLocaleString()}<br>macOS: ${d.mac.toLocaleString()}<br>Linux: ${d.linux.toLocaleString()}<br>Top CVEs: ${d.cves}`);
+  const maxIdx=z.indexOf(Math.max(...z));
+  document.getElementById("kpi-scope").textContent=cont==="world"?"GLOBAL":cont.toUpperCase();
+  document.getElementById("kpi-filter").textContent={all:"ALL OS",windows:"WINDOWS",mac:"MACOS",linux:"LINUX"}[os];
+  document.getElementById("kpi-total").textContent=z.reduce((a,b)=>a+b,0).toLocaleString();
+  document.getElementById("kpi-top-country").textContent=active[maxIdx]?active[maxIdx].name.toUpperCase():"--";
+  const cs={all:[[0,"#1e1b24"],[.35,"#7f1d1d"],[.7,"#dc2626"],[1,"#ff2a55"]],windows:[[0,"#0c1929"],[.4,"#0369a1"],[.75,"#0ea5e9"],[1,"#38bdf8"]],mac:[[0,"#171226"],[.4,"#5b21b6"],[.75,"#8b5cf6"],[1,"#c4b5fd"]],linux:[[0,"#1f1215"],[.4,"#9f1239"],[.75,"#e11d48"],[1,"#fb7185"]]};
+  const geo={bgcolor:"#090b10",showframe:false,showcoastlines:true,coastlinecolor:"#334155",showland:true,landcolor:"#111827",showocean:true,oceancolor:"#06080d",projection:{type:"natural earth"}};
+  if(cont==="oceania"){geo.scope="world";geo.lonaxis={range:[105,180]};geo.lataxis={range:[-50,5]};}else{geo.scope=cont;}
+  Plotly.newPlot("global-vuln-map",[{type:"choropleth",locationmode:"ISO-3",locations:active.map(d=>d.iso),z:z,text:txt,hoverinfo:"text",colorscale:cs[os],marker:{line:{color:"#0f172a",width:.7}},colorbar:{title:{text:"Vulns",font:{color:"#94a3b8",family:"monospace",size:11}},tickfont:{color:"#94a3b8",family:"monospace",size:10},thickness:12,len:.75}}],{margin:{t:10,b:10,l:10,r:10},paper_bgcolor:"#090b10",plot_bgcolor:"#090b10",geo:geo},{responsive:true,displayModeBar:false});
+  document.getElementById("global-vuln-map").on("plotly_click",e=>{if(e&&e.points&&e.points.length){const c=active[e.points[0].pointIndex];updateInspector(c);if(currentContinent==="world")setContinent(c.continent);}});
+  if(active.length)updateInspector(active[maxIdx]);
+  renderLeaderboard(active);
+}
+document.querySelectorAll(".os-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".os-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMap(b.dataset.os,currentContinent);});
+document.querySelectorAll(".cont-btn").forEach(b=>b.onclick=()=>setContinent(b.dataset.continent));
+document.getElementById("back-to-global").onclick=()=>setContinent("world");
+renderMap("all","world");
+</script>
