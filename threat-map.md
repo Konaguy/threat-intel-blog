@@ -148,12 +148,13 @@ const vulnData=[
 {iso:"NZL",name:"New Zealand",continent:"oceania",windows:540,mac:290,linux:430,cves:"CVE-2026-145459, CVE-2026-146888"}
 ];
 let currentOS="all",currentContinent="world";
+const linkCVEs=s=>s.replace(/CVE-\d{4}-\d{4,7}/g,m=>`<a href="https://nvd.nist.gov/vuln/detail/${m}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:#fca5a5;text-decoration:none;border-bottom:1px dotted #fca5a5">${m}</a>`);
 const getMetric=(d,os)=>os==="windows"?d.windows:os==="mac"?d.mac:os==="linux"?d.linux:d.windows+d.mac+d.linux;
 function updateInspector(d){
   const t=d.windows+d.mac+d.linux;
   document.getElementById("insp-country").textContent=`${d.name.toUpperCase()} (${d.continent.toUpperCase()}) // TELEMETRY`;
   document.getElementById("insp-summary").textContent=`Total tracked exposures: ${t.toLocaleString()} across Windows, macOS, and Linux endpoints.`;
-  document.getElementById("insp-cves").textContent=`TOP ACTIVE CVES: ${d.cves}`;
+  document.getElementById("insp-cves").innerHTML=`TOP ACTIVE CVES: ${linkCVEs(d.cves)}`;
   document.getElementById("bar-win").style.width=`${(d.windows/t*100).toFixed(1)}%`;
   document.getElementById("bar-mac").style.width=`${(d.mac/t*100).toFixed(1)}%`;
   document.getElementById("bar-lin").style.width=`${(d.linux/t*100).toFixed(1)}%`;
@@ -168,7 +169,7 @@ function renderLeaderboard(list){
   const tb=document.getElementById("leaderboard-body"); tb.innerHTML="";
   rows.forEach(d=>{
     const tr=document.createElement("tr");
-    tr.innerHTML=`<td style="color:#f8fafc;font-weight:600">${d.name}</td><td style="color:#94a3b8;text-transform:uppercase">${d.continent}</td><td style="color:#38bdf8">${d.windows.toLocaleString()}</td><td style="color:#c4b5fd">${d.mac.toLocaleString()}</td><td style="color:#fb7185">${d.linux.toLocaleString()}</td><td style="color:#fff;font-weight:700">${(d.windows+d.mac+d.linux).toLocaleString()}</td><td style="color:#fca5a5;font-size:.75rem">${d.cves}</td>`;
+    tr.innerHTML=`<td style="color:#f8fafc;font-weight:600">${d.name}</td><td style="color:#94a3b8;text-transform:uppercase">${d.continent}</td><td style="color:#38bdf8">${d.windows.toLocaleString()}</td><td style="color:#c4b5fd">${d.mac.toLocaleString()}</td><td style="color:#fb7185">${d.linux.toLocaleString()}</td><td style="color:#fff;font-weight:700">${(d.windows+d.mac+d.linux).toLocaleString()}</td><td style="color:#fca5a5;font-size:.75rem">${linkCVEs(d.cves)}</td>`;
     tr.onclick=()=>updateInspector(d); tb.appendChild(tr);
   });
 }

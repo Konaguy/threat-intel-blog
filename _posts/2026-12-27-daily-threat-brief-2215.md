@@ -39,6 +39,6 @@ CISA has significantly expanded its Known Exploited Vulnerabilities (KEV) catalo
 * **Terminal Vim Flaw Bypasses Strict Modeline Checks:** A vulnerability in terminal Vim allows remote code execution when users open a malicious text file, bypassing standard strict modeline security controls. Read more on [The Hacker News](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html).
 
 ### Defender Takeaways
-* **Prioritize Edge and AI Infrastructure Patching:** Address the newly disclosed ServiceNow AI Platform (`CVE-2026-138442`) and Barracuda Email Security Gateway (`CVE-2026-151754`) KEV items immediately to prevent unauthenticated remote code execution.
+* **Prioritize Edge and AI Infrastructure Patching:** Address the newly disclosed ServiceNow AI Platform (`[CVE-2026-138442](https://nvd.nist.gov/vuln/detail/CVE-2026-138442)`) and Barracuda Email Security Gateway (`[CVE-2026-151754](https://nvd.nist.gov/vuln/detail/CVE-2026-151754)`) KEV items immediately to prevent unauthenticated remote code execution.
 * **Audit Communications and Collaboration Appliances:** Review Mitel MiCollab and Quantum CatDV deployments for exposed management interfaces or unauthorized user accounts created via missing authentication flaws.
 * **Monitor Endpoint Text Editor Configurations:** Ensure developer workstations and administrative servers apply updated Vim patches (Patch 9.2.1608) to mitigate unauthorized command execution via untrusted text files.
