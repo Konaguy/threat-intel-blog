@@ -227,13 +227,35 @@ const aptData=[
 {g:"Volt Typhoon (Vanguard Panda)",n:"China (State)",c:"oceania",os:"Linux (Edge), Windows",ttp:"T1003 LotL credential dumping & pre-positioning via compromised edge routers",s:"Energy, Comms, Utilities, Maritime"},
 {g:"Lazarus Group (Diamond Sleet)",n:"North Korea (RGB)",c:"oceania",os:"Windows, macOS, Linux",ttp:"T1566.003 LinkedIn recruiter lures with trojanized coding assessments",s:"Aerospace, Defense, Tech, Finance"}
 ];
+const aptLinks={
+  "Volt Typhoon (Vanguard Panda)":"https://attack.mitre.org/groups/G1017/",
+  "Midnight Blizzard (APT29)":"https://attack.mitre.org/groups/G0016/",
+  "Lazarus Group (Diamond Sleet)":"https://attack.mitre.org/groups/G0032/",
+  "Scattered Spider (UNC3944)":"https://attack.mitre.org/groups/G1015/",
+  "Sandworm (APT44)":"https://attack.mitre.org/groups/G0034/",
+  "Fancy Bear (APT28)":"https://attack.mitre.org/groups/G0007/",
+  "Mustang Panda (Earth Preta)":"https://attack.mitre.org/groups/G0129/",
+  "GhostWriter (UNC1151)":"https://malpedia.caad.fkie.fraunhofer.de/actor/unc1151",
+  "APT41 (Brass Typhoon)":"https://attack.mitre.org/groups/G0096/",
+  "Kimsuky (Emerald Sleet)":"https://attack.mitre.org/groups/G0094/",
+  "SideWinder (APT-C-17)":"https://attack.mitre.org/groups/G0121/",
+  "Transparent Tribe (APT36)":"https://attack.mitre.org/groups/G0134/",
+  "MuddyWater (Mango Sandstorm)":"https://attack.mitre.org/groups/G0069/",
+  "BackdoorDiplomacy":"https://attack.mitre.org/groups/G0135/",
+  "Earth Lusca (TAG-22)":"https://attack.mitre.org/groups/G1006/",
+  "Lazarus Group (BlueNoroff)":"https://attack.mitre.org/groups/G0032/",
+  "Blind Eagle (APT-C-36)":"https://attack.mitre.org/groups/G0099/",
+  "Machete (APT-C-43)":"https://attack.mitre.org/groups/G0095/",
+  "Salt Typhoon (Earth Estries)":"https://attack.mitre.org/groups/G1045/",
+  "APT40 (Leviathan)":"https://attack.mitre.org/groups/G0065/"
+};
 function renderAPTs(cont){
   const list=cont==="world"?aptData:aptData.filter(a=>a.c===cont);
   document.getElementById("apt-title").textContent=(cont==="world"?"GLOBAL ACTIVE APT GROUPS ("+list.length+" TRACKED)":cont.toUpperCase()+" ACTIVE APT GROUPS ("+list.length+" TRACKED)")+" // MITRE ATT&CK PROFILE";
   const tb=document.getElementById("apt-tbody"); tb.innerHTML="";
   list.forEach(a=>{
     const tr=document.createElement("tr");
-    tr.innerHTML=`<td style="color:#f8fafc;font-weight:600">${a.g}</td><td style="color:#fb7185">${a.n}</td><td style="color:#94a3b8;text-transform:uppercase">${a.c}</td><td style="color:#38bdf8">${a.os}</td><td style="color:#e2e8f0;font-size:.76rem">${a.ttp}</td><td style="color:#cbd5e1;font-size:.76rem">${a.s}</td>`;
+    tr.innerHTML=`<td style="font-weight:600"><a href="${aptLinks[a.g]||'https://attack.mitre.org/groups/'}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;border-bottom:1px dotted #38bdf8">${a.g} ↗</a></td><td style="color:#fb7185">${a.n}</td><td style="color:#94a3b8;text-transform:uppercase">${a.c}</td><td style="color:#38bdf8">${a.os}</td><td style="color:#e2e8f0;font-size:.76rem">${a.ttp}</td><td style="color:#cbd5e1;font-size:.76rem">${a.s}</td>`;
     tb.appendChild(tr);
   });
 }
