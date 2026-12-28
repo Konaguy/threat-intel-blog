@@ -41,7 +41,7 @@ permalink: /threat-map/
     <div class="os-controls"><button class="os-btn active" data-os="all">ALL OS</button><button class="os-btn" data-os="windows">WINDOWS</button><button class="os-btn" data-os="mac">MACOS</button><button class="os-btn" data-os="linux">LINUX</button></div>
   </div>
   <div class="continent-bar">
-    <div class="continent-controls"><span class="bar-label">REGION //</span><button class="cont-btn active" data-continent="world">GLOBAL</button><button class="cont-btn" data-continent="north america">NORTH AMERICA</button><button class="cont-btn" data-continent="south america">SOUTH AMERICA</button><button class="cont-btn" data-continent="europe">EUROPE</button><button class="cont-btn" data-continent="africa">AFRICA</button><button class="cont-btn" data-continent="asia">ASIA</button><button class="cont-btn" data-continent="oceania">OCEANIA</button></div>
+    <div class="continent-controls"><span class="bar-label">REGION //</span><button class="cont-btn active" data-continent="world">GLOBAL</button><button class="cont-btn" data-continent="north america">NORTH AMERICA</button><button class="cont-btn" data-continent="south america">SOUTH AMERICA</button><button class="cont-btn" data-continent="europe">EUROPE</button><button class="cont-btn" data-continent="africa">AFRICA</button><button class="cont-btn" data-continent="middle east">MIDDLE EAST</button><button class="cont-btn" data-continent="asia">ASIA</button><button class="cont-btn" data-continent="oceania">OCEANIA</button></div>
     <button class="back-btn" id="back-to-global">← BACK TO GLOBAL</button>
   </div>
   <div class="kpi-grid">
@@ -133,17 +133,24 @@ const vulnData=[
 {iso:"KOR",name:"South Korea",continent:"asia",windows:1950,mac:610,linux:1380,cves:"CVE-2026-125615, CVE-2026-156442"},
 {iso:"IDN",name:"Indonesia",continent:"asia",windows:1780,mac:240,linux:1120,cves:"CVE-2026-152070, CVE-2026-146888"},
 {iso:"VNM",name:"Vietnam",continent:"asia",windows:1520,mac:210,linux:980,cves:"CVE-2026-152079, CVE-2026-146879"},
-{iso:"TUR",name:"Turkey",continent:"asia",windows:1390,mac:260,linux:870,cves:"CVE-2026-152070, CVE-2026-146859"},
+{iso:"TUR",name:"Turkey",continent:"middle east",windows:1390,mac:260,linux:870,cves:"CVE-2026-152070, CVE-2026-146859"},
 {iso:"SGP",name:"Singapore",continent:"asia",windows:1120,mac:480,linux:1340,cves:"CVE-2026-145459, CVE-2026-152079"},
 {iso:"TWN",name:"Taiwan",continent:"asia",windows:1290,mac:390,linux:1080,cves:"CVE-2026-156442, CVE-2026-138442"},
 {iso:"THA",name:"Thailand",continent:"asia",windows:1180,mac:230,linux:760,cves:"CVE-2026-146868, CVE-2026-152070"},
 {iso:"PHL",name:"Philippines",continent:"asia",windows:1140,mac:195,linux:690,cves:"CVE-2026-152079, CVE-2026-155117"},
 {iso:"MYS",name:"Malaysia",continent:"asia",windows:980,mac:260,linux:720,cves:"CVE-2026-138442, CVE-2026-146857"},
-{iso:"SAU",name:"Saudi Arabia",continent:"asia",windows:1060,mac:310,linux:820,cves:"CVE-2026-145459, CVE-2026-156441"},
-{iso:"ARE",name:"United Arab Emirates",continent:"asia",windows:910,mac:390,linux:840,cves:"CVE-2026-138442, CVE-2026-145459"},
-{iso:"ISR",name:"Israel",continent:"asia",windows:820,mac:380,linux:1050,cves:"CVE-2026-138442, CVE-2026-152079"},
+{iso:"SAU",name:"Saudi Arabia",continent:"middle east",windows:1060,mac:310,linux:820,cves:"CVE-2026-145459, CVE-2026-156441"},
+{iso:"ARE",name:"United Arab Emirates",continent:"middle east",windows:910,mac:390,linux:840,cves:"CVE-2026-138442, CVE-2026-145459"},
+{iso:"ISR",name:"Israel",continent:"middle east",windows:820,mac:380,linux:1050,cves:"CVE-2026-138442, CVE-2026-152079"},
 {iso:"PAK",name:"Pakistan",continent:"asia",windows:1090,mac:130,linux:640,cves:"CVE-2026-152070, CVE-2026-146859"},
 {iso:"KAZ",name:"Kazakhstan",continent:"asia",windows:680,mac:120,linux:490,cves:"CVE-2026-152079, CVE-2026-155111"},
+{iso:"QAT",name:"Qatar",continent:"middle east",windows:780,mac:320,linux:690,cves:"CVE-2026-145459, CVE-2026-138442"},
+{iso:"KWT",name:"Kuwait",continent:"middle east",windows:690,mac:240,linux:540,cves:"CVE-2026-152079, CVE-2026-146888"},
+{iso:"OMN",name:"Oman",continent:"middle east",windows:540,mac:170,linux:410,cves:"CVE-2026-152070, CVE-2026-146868"},
+{iso:"JOR",name:"Jordan",continent:"middle east",windows:610,mac:160,linux:450,cves:"CVE-2026-146879, CVE-2026-156442"},
+{iso:"BHR",name:"Bahrain",continent:"middle east",windows:520,mac:210,linux:430,cves:"CVE-2026-138442, CVE-2026-155117"},
+{iso:"IRN",name:"Iran",continent:"middle east",windows:1480,mac:140,linux:1120,cves:"CVE-2026-152079, CVE-2026-146859"},
+{iso:"IRQ",name:"Iraq",continent:"middle east",windows:760,mac:110,linux:480,cves:"CVE-2026-152070, CVE-2026-146857"},
 {iso:"AUS",name:"Australia",continent:"oceania",windows:1420,mac:690,linux:1080,cves:"CVE-2026-138442, CVE-2026-145459"},
 {iso:"NZL",name:"New Zealand",continent:"oceania",windows:540,mac:290,linux:430,cves:"CVE-2026-145459, CVE-2026-146888"}
 ];
@@ -191,7 +198,7 @@ function renderMap(os,cont){
   document.getElementById("kpi-top-country").textContent=active[maxIdx]?active[maxIdx].name.toUpperCase():"--";
   const cs={all:[[0,"#1e1b24"],[.35,"#7f1d1d"],[.7,"#dc2626"],[1,"#ff2a55"]],windows:[[0,"#0c1929"],[.4,"#0369a1"],[.75,"#0ea5e9"],[1,"#38bdf8"]],mac:[[0,"#171226"],[.4,"#5b21b6"],[.75,"#8b5cf6"],[1,"#c4b5fd"]],linux:[[0,"#1f1215"],[.4,"#9f1239"],[.75,"#e11d48"],[1,"#fb7185"]]};
   const geo={bgcolor:"#090b10",showframe:false,showcoastlines:true,coastlinecolor:"#334155",showland:true,landcolor:"#111827",showocean:true,oceancolor:"#06080d",projection:{type:"natural earth"}};
-  if(cont==="oceania"){geo.scope="world";geo.lonaxis={range:[105,180]};geo.lataxis={range:[-50,5]};}else{geo.scope=cont;}
+  if(cont==="oceania"){geo.scope="world";geo.lonaxis={range:[105,180]};geo.lataxis={range:[-50,5]};}else if(cont==="middle east"){geo.scope="world";geo.lonaxis={range:[25,65]};geo.lataxis={range:[12,43]};}else{geo.scope=cont;}
   Plotly.newPlot("global-vuln-map",[{type:"choropleth",locationmode:"ISO-3",locations:active.map(d=>d.iso),z:z,text:txt,hoverinfo:"text",colorscale:cs[os],marker:{line:{color:"#0f172a",width:.7}},colorbar:{title:{text:"Vulns",font:{color:"#94a3b8",family:"monospace",size:11}},tickfont:{color:"#94a3b8",family:"monospace",size:10},thickness:12,len:.75}}],{margin:{t:10,b:10,l:10,r:10},paper_bgcolor:"#090b10",plot_bgcolor:"#090b10",geo:geo},{responsive:true,displayModeBar:false});
   document.getElementById("global-vuln-map").on("plotly_click",e=>{if(e&&e.points&&e.points.length){const c=active[e.points[0].pointIndex];updateInspector(c);if(currentContinent==="world")setContinent(c.continent);}});
   if(active.length)updateInspector(active[maxIdx]);
@@ -226,7 +233,11 @@ const aptData=[
 {g:"Lazarus Group (BlueNoroff)",n:"North Korea (RGB)",c:"south america",os:"Windows, macOS",ttp:"Malicious ISO/DMG lures; macOS RustBucket & Windows AppleJeus implants",s:"Banking, Crypto Exchanges, FinTech"},
 {g:"APT40 (Leviathan)",n:"China (MSS)",c:"oceania",os:"Windows, Linux, Edge",ttp:"T1190 Rapid N-day weaponization (hours post-PoC); T1505.003 web shells on SOHO/VPNs",s:"Defense, Maritime, Gov, Higher Ed, Health"},
 {g:"Volt Typhoon (Vanguard Panda)",n:"China (State)",c:"oceania",os:"Linux (Edge), Windows",ttp:"T1003 LotL credential dumping & pre-positioning via compromised edge routers",s:"Energy, Comms, Utilities, Maritime"},
-{g:"Lazarus Group (Diamond Sleet)",n:"North Korea (RGB)",c:"oceania",os:"Windows, macOS, Linux",ttp:"T1566.003 LinkedIn recruiter lures with trojanized coding assessments",s:"Aerospace, Defense, Tech, Finance"}
+{g:"Lazarus Group (Diamond Sleet)",n:"North Korea (RGB)",c:"oceania",os:"Windows, macOS, Linux",ttp:"T1566.003 LinkedIn recruiter lures with trojanized coding assessments",s:"Aerospace, Defense, Tech, Finance"},
+{g:"APT33 (Peach Sandstorm)",n:"Iran (IRGC)",c:"middle east",os:"Windows, Cloud/M365",ttp:"T1110.003 Password spray; Shamoon/StoneDrill wipers; aviation & energy spear-phishing",s:"Energy, Oil & Gas, Aviation, Defense"},
+{g:"APT34 (OilRig / Hazel Sandstorm)",n:"Iran (MOIS)",c:"middle east",os:"Windows, Exchange/Web",ttp:"T1190 Exchange & web server exploits; DNS tunneling (T1071.004); SideTwist & Karkoff",s:"Gov, Telecoms, Finance, Energy, Chemical"},
+{g:"MuddyWater (Mango Sandstorm)",n:"Iran (MOIS)",c:"middle east",os:"Windows, Linux",ttp:"T1219 Legitimate RMM abuse (Atera, SimpleHelp, ScreenConnect); PhonyC2 & DarkBeatC2",s:"Telecoms, Gov, Aviation, Defense"},
+{g:"APT39 (Chafer)",n:"Iran (MOIS)",c:"middle east",os:"Windows, Linux",ttp:"T1505.003 Web shells on public servers; credential theft; SEAWEED & CACHEMONEY backdoors",s:"Telecoms, Travel, Hospitality, High-Tech"}
 ];
 const aptLinks={
   "Volt Typhoon (Vanguard Panda)":"https://attack.mitre.org/groups/G1017/",
@@ -248,7 +259,10 @@ const aptLinks={
   "Blind Eagle (APT-C-36)":"https://attack.mitre.org/groups/G0099/",
   "Machete (APT-C-43)":"https://attack.mitre.org/groups/G0095/",
   "Salt Typhoon (Earth Estries)":"https://attack.mitre.org/groups/G1045/",
-  "APT40 (Leviathan)":"https://attack.mitre.org/groups/G0065/"
+  "APT40 (Leviathan)":"https://attack.mitre.org/groups/G0065/",
+  "APT33 (Peach Sandstorm)":"https://attack.mitre.org/groups/G0064/",
+  "APT34 (OilRig / Hazel Sandstorm)":"https://attack.mitre.org/groups/G0049/",
+  "APT39 (Chafer)":"https://attack.mitre.org/groups/G0087/"
 };
 function renderAPTs(cont){
   const list=cont==="world"?aptData:aptData.filter(a=>a.c===cont);
@@ -277,7 +291,9 @@ const industryData=[
 {i:"Financial Services & Government",g:"Blind Eagle (APT-C-36), Lazarus",c:"south america",v:"Tax/gov spear-phishing, VBScript/PowerShell stagers, macOS RustBucket / AppleJeus",s:"Harvested banking credentials across Colombia/LATAM via AsyncRAT/BitRAT and targeted regional crypto exchanges."},
 {i:"Military, Intelligence & Telecoms",g:"Machete (APT-C-43), Salt Typhoon",c:"south america",v:"Python espionage frameworks (T1059.006), edge router & Exchange exploits",s:"Exfiltrated GIS/military files from LATAM defense agencies and penetrated regional telecommunications providers."},
 {i:"Defense, Maritime & Higher Education",g:"APT40 (Leviathan)",c:"oceania",v:"Rapid N-day CVE weaponization (hours post-PoC), web shells (T1505.003)",s:"Compromised Australian/Pacific government, maritime, and university networks by exploiting newly disclosed edge appliance flaws."},
-{i:"Energy, Utilities & Aerospace",g:"Volt Typhoon, Lazarus Group",c:"oceania",v:"SOHO router pre-positioning, LinkedIn recruiter lures with trojanized code",s:"Targeted Five Eyes critical infrastructure for persistence and defense/aerospace engineers for intellectual property theft."}
+{i:"Energy, Utilities & Aerospace",g:"Volt Typhoon, Lazarus Group",c:"oceania",v:"SOHO router pre-positioning, LinkedIn recruiter lures with trojanized code",s:"Targeted Five Eyes critical infrastructure for persistence and defense/aerospace engineers for intellectual property theft."},
+{i:"Energy, Oil & Gas, Aviation",g:"APT33 (Peach Sandstorm), APT34 (OilRig)",c:"middle east",v:"Password spraying (T1110.003), Exchange N-days, DNS tunneling, destructive wipers",s:"Compromised regional petrochemical, energy, and aviation networks across the Gulf for long-term espionage and disruptive wiper operations."},
+{i:"Telecoms, Government & Travel",g:"MuddyWater, APT39 (Chafer)",c:"middle east",v:"Legitimate RMM abuse (T1219), web shells on public-facing servers (T1505.003)",s:"Exfiltrated subscriber call records, travel/PNR data, and ministerial communications across Middle Eastern telecoms and government agencies."}
 ];
 function renderIndustrySuccess(cont){
   const list=cont==="world"?industryData:industryData.filter(x=>x.c===cont);
