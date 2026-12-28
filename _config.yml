@@ -3,3 +3,4 @@ description: "Automated CISA KEV & Active Vulnerability Analysis"
 baseurl: "/threat-intel-blog"
 url: "https://konaguy.github.io"
 markdown: kramdown
+future: true
