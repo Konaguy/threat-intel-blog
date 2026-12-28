@@ -76,6 +76,21 @@ permalink: /threat-map/
       <tbody id="apt-tbody"></tbody>
     </table>
   </div>
+  <div class="drilldown-table-wrap" id="industry-section">
+    <h3 id="industry-title" style="color:#f59e0b">TARGETED INDUSTRIES &amp; DOCUMENTED APT SUCCESSES // CLICK A CONTINENT TO FILTER</h3>
+    <table class="regional-table">
+      <thead>
+        <tr>
+          <th>Industry Sector</th>
+          <th>Primary APT Groups</th>
+          <th>Continent</th>
+          <th>Attack Vector / Entry</th>
+          <th>Documented Operational Successes &amp; Impact</th>
+        </tr>
+      </thead>
+      <tbody id="industry-tbody"></tbody>
+    </table>
+  </div>
   <div class="tmap-footnote">// TELEMETRY MODEL: Regional exposure weighted by OS footprint &amp; active CISA KEV / NVD exploit density across 50+ countries.</div>
 </div>
 <script>
@@ -181,6 +196,7 @@ function renderMap(os,cont){
   if(active.length)updateInspector(active[maxIdx]);
   renderLeaderboard(active);
   renderAPTs(cont);
+  renderIndustrySuccess(cont);
 }
 document.querySelectorAll(".os-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".os-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMap(b.dataset.os,currentContinent);});
 document.querySelectorAll(".cont-btn").forEach(b=>b.onclick=()=>setContinent(b.dataset.continent));
@@ -218,6 +234,35 @@ function renderAPTs(cont){
   list.forEach(a=>{
     const tr=document.createElement("tr");
     tr.innerHTML=`<td style="color:#f8fafc;font-weight:600">${a.g}</td><td style="color:#fb7185">${a.n}</td><td style="color:#94a3b8;text-transform:uppercase">${a.c}</td><td style="color:#38bdf8">${a.os}</td><td style="color:#e2e8f0;font-size:.76rem">${a.ttp}</td><td style="color:#cbd5e1;font-size:.76rem">${a.s}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+
+const industryData=[
+{i:"Telecommunications & ISPs",g:"Salt Typhoon, Volt Typhoon",c:"north america",v:"Edge router & core network appliance N-days (T1190); LotL persistence",s:"Compromised major U.S. telecom carriers, gaining persistent access to core routing infrastructure and lawful-intercept systems."},
+{i:"Critical Infrastructure (Energy, Water, Transport)",g:"Volt Typhoon",c:"north america",v:"Compromised SOHO routers; PowerShell, wmic, ntdsutil (T1059.001)",s:"Maintained multi-year stealthy pre-positioning across U.S. energy, water, and transit networks without triggering traditional EDR."},
+{i:"Insurance, Retail & Hospitality",g:"Scattered Spider (UNC3944)",c:"north america",v:"Helpdesk social engineering, MFA fatigue (T1621), SIM swap, RMM abuse",s:"Bypassed identity controls at major hospitality, insurance, and retail enterprises to encrypt VMware ESXi clusters and halt operations."},
+{i:"Tech, SaaS & Government",g:"Midnight Blizzard (APT29), Lazarus",c:"north america",v:"Password spray (T1110.003), OAuth app abuse, trojanized NPM/OSS packages",s:"Accessed executive M365 email at major tech/federal-adjacent firms; compromised developer pipelines via fake recruiter coding lures."},
+{i:"Energy & Telecommunications",g:"Sandworm (APT44)",c:"europe",v:"Edge/web exploits (T1190), Active Directory GPO abuse (T1484), wipers",s:"Executed the destructive Kyivstar telecom outage affecting millions and disrupted regional power grids with Industroyer2 and CaddyWiper."},
+{i:"Defense, NATO & Diplomatic",g:"Fancy Bear (APT28), Mustang Panda",c:"europe",v:"Outlook/Roundcube N-days, NTLM relay (T1187), DLL sideloading (PlugX)",s:"Harvested credentials from European defense ministries and diplomatic missions for sustained geopolitical espionage."},
+{i:"Government & Media",g:"GhostWriter (UNC1151)",c:"europe",v:"Credential phishing, CMS exploitation, hijacked social/news portals",s:"Compromised Eastern European government portals to pair technical intrusions with coordinated disinformation."},
+{i:"Telecoms, Semiconductors & Healthcare",g:"APT41 (Brass Typhoon)",c:"asia",v:"Mass web/SQLi scanning, edge appliance exploits, ShadowPad/Winnti rootkits",s:"Conducted dual-use espionage and IP theft across Asian telecoms, chipmakers, and healthcare networks."},
+{i:"Defense, Think Tanks & Maritime",g:"Kimsuky, SideWinder, Transparent Tribe",c:"asia",v:"Tailored spear-phishing (T1566), MSHTML/Office exploits, Linux ELF & macOS implants",s:"Exfiltrated foreign policy research, maritime intelligence, and defense personnel data across East and South Asia."},
+{i:"Telecoms, Government & Energy",g:"MuddyWater, BackdoorDiplomacy, Earth Lusca",c:"africa",v:"Legitimate RMM abuse (Atera, SimpleHelp), unpatched Exchange/web servers, watering holes",s:"Established persistent espionage footholds inside North and East African ministries of foreign affairs, embassies, and telecom operators."},
+{i:"Banking & Central Banks",g:"Lazarus Group (BlueNoroff)",c:"africa",v:"Targeted bank admin spear-phishing, valid account abuse (T1078)",s:"Compromised interbank transfer and SWIFT infrastructure across regional financial institutions for high-value financial theft."},
+{i:"Financial Services & Government",g:"Blind Eagle (APT-C-36), Lazarus",c:"south america",v:"Tax/gov spear-phishing, VBScript/PowerShell stagers, macOS RustBucket / AppleJeus",s:"Harvested banking credentials across Colombia/LATAM via AsyncRAT/BitRAT and targeted regional crypto exchanges."},
+{i:"Military, Intelligence & Telecoms",g:"Machete (APT-C-43), Salt Typhoon",c:"south america",v:"Python espionage frameworks (T1059.006), edge router & Exchange exploits",s:"Exfiltrated GIS/military files from LATAM defense agencies and penetrated regional telecommunications providers."},
+{i:"Defense, Maritime & Higher Education",g:"APT40 (Leviathan)",c:"oceania",v:"Rapid N-day CVE weaponization (hours post-PoC), web shells (T1505.003)",s:"Compromised Australian/Pacific government, maritime, and university networks by exploiting newly disclosed edge appliance flaws."},
+{i:"Energy, Utilities & Aerospace",g:"Volt Typhoon, Lazarus Group",c:"oceania",v:"SOHO router pre-positioning, LinkedIn recruiter lures with trojanized code",s:"Targeted Five Eyes critical infrastructure for persistence and defense/aerospace engineers for intellectual property theft."}
+];
+function renderIndustrySuccess(cont){
+  const list=cont==="world"?industryData:industryData.filter(x=>x.c===cont);
+  document.getElementById("industry-title").textContent=(cont==="world"?"GLOBAL TARGETED INDUSTRIES & APT SUCCESSES ("+list.length+" PROFILES)":cont.toUpperCase()+" TARGETED INDUSTRIES & APT SUCCESSES ("+list.length+" PROFILES)")+" // OPERATIONAL IMPACT";
+  const tb=document.getElementById("industry-tbody"); tb.innerHTML="";
+  list.forEach(x=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td style="color:#f59e0b;font-weight:600">${x.i}</td><td style="color:#fb7185">${x.g}</td><td style="color:#94a3b8;text-transform:uppercase">${x.c}</td><td style="color:#38bdf8;font-size:.76rem">${x.v}</td><td style="color:#e2e8f0;font-size:.78rem">${x.s}</td>`;
     tb.appendChild(tr);
   });
 }
