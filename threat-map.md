@@ -60,6 +60,22 @@ permalink: /threat-map/
     </div>
   </div>
   <div class="drilldown-table-wrap"><h3 id="leaderboard-title">GLOBAL TOP EXPOSED COUNTRIES // CLICK A ROW TO INSPECT</h3><table class="regional-table"><thead><tr><th>Country</th><th>Continent</th><th>Windows</th><th>macOS</th><th>Linux</th><th>Total</th><th>Top Active CVEs</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div>
+  <div class="drilldown-table-wrap" id="apt-section">
+    <h3 id="apt-title" style="color:#fb7185">GLOBAL ACTIVE APT GROUPS // CLICK A CONTINENT TO FILTER</h3>
+    <table class="regional-table">
+      <thead>
+        <tr>
+          <th>APT Group (Aliases)</th>
+          <th>Nexus</th>
+          <th>Continent</th>
+          <th>Target OS / Surface</th>
+          <th>Primary TTPs (MITRE ATT&amp;CK)</th>
+          <th>Key Sectors</th>
+        </tr>
+      </thead>
+      <tbody id="apt-tbody"></tbody>
+    </table>
+  </div>
   <div class="tmap-footnote">// TELEMETRY MODEL: Regional exposure weighted by OS footprint &amp; active CISA KEV / NVD exploit density across 50+ countries.</div>
 </div>
 <script>
@@ -164,9 +180,47 @@ function renderMap(os,cont){
   document.getElementById("global-vuln-map").on("plotly_click",e=>{if(e&&e.points&&e.points.length){const c=active[e.points[0].pointIndex];updateInspector(c);if(currentContinent==="world")setContinent(c.continent);}});
   if(active.length)updateInspector(active[maxIdx]);
   renderLeaderboard(active);
+  renderAPTs(cont);
 }
 document.querySelectorAll(".os-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".os-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMap(b.dataset.os,currentContinent);});
 document.querySelectorAll(".cont-btn").forEach(b=>b.onclick=()=>setContinent(b.dataset.continent));
 document.getElementById("back-to-global").onclick=()=>setContinent("world");
+
+const aptData=[
+{g:"Volt Typhoon (Vanguard Panda)",n:"China (State)",c:"north america",os:"Linux (Edge), Windows",ttp:"T1190 Edge exploits; T1059.001 Living-off-the-Land (PowerShell, ntdsutil, wmic)",s:"Critical Infra, Energy, Telecoms, Water"},
+{g:"Midnight Blizzard (APT29)",n:"Russia (SVR)",c:"north america",os:"Windows, M365 / Entra ID",ttp:"T1110.003 Password spray; OAuth app abuse; residential proxy VPN/edge access",s:"Gov, Defense, Tech, Legal, Healthcare"},
+{g:"Lazarus Group (Diamond Sleet)",n:"North Korea (RGB)",c:"north america",os:"Windows, macOS, Linux",ttp:"T1195.002 Trojanized NPM/OSS; T1566 fake recruiter lures; Mach-O & ELF backdoors",s:"Finance, Defense, Crypto, SaaS"},
+{g:"Scattered Spider (UNC3944)",n:"Western / Financial",c:"north america",os:"Windows, Linux (ESXi), SaaS",ttp:"T1621 MFA fatigue & helpdesk social eng; SIM swap; T1219 RMM abuse; ESXi ransomware",s:"Insurance, Retail, Hospitality, Telecoms"},
+{g:"Sandworm (APT44)",n:"Russia (GRU)",c:"europe",os:"Windows, Linux, ICS/OT",ttp:"T1190 Edge/web exploits; destructive wipers (CaddyWiper, AcidRain); T1484 GPO abuse",s:"Energy, Gov, Telecoms, Media"},
+{g:"Fancy Bear (APT28)",n:"Russia (GRU)",c:"europe",os:"Windows, Email/Edge",ttp:"Rapid N-day Outlook/Roundcube exploits; T1187 NTLM relay; credential harvesting",s:"Defense, NATO/EU Ministries, Aerospace"},
+{g:"Mustang Panda (Earth Preta)",n:"China (State)",c:"europe",os:"Windows, Linux",ttp:"T1566.001 Geopolitical spear-phishing; T1574.002 DLL sideloading; PlugX/ToneShell",s:"EU Governments, Diplomatic, NGOs, Maritime"},
+{g:"GhostWriter (UNC1151)",n:"Belarus (State)",c:"europe",os:"Windows, Web/CMS, Cloud",ttp:"Gov portal credential phishing; CMS exploitation; coordinated info-ops",s:"Eastern European Gov, Military, Media"},
+{g:"APT41 (Brass Typhoon)",n:"China (State/Dual)",c:"asia",os:"Windows, Linux",ttp:"T1190 Mass web/SQLi & edge scanning; ShadowPad, Winnti, Linux rootkits",s:"Telecoms, Healthcare, Gaming, Semiconductors"},
+{g:"Kimsuky (Emerald Sleet)",n:"North Korea (RGB)",c:"asia",os:"Windows, macOS, Android",ttp:"T1566 Journalist/academic phishing; malicious browser extensions; AppleScript/BabyShark",s:"Think Tanks, Defense, Foreign Policy, Maritime"},
+{g:"SideWinder (APT-C-17)",n:"India-Nexus",c:"asia",os:"Windows, Android",ttp:"T1203 Weaponized Office/RTF (MSHTML); multi-stage .NET loaders; mobile spyware",s:"Gov, Military, Maritime, Telecoms (S/SE Asia)"},
+{g:"Transparent Tribe (APT36)",n:"Pakistan-Nexus",c:"asia",os:"Windows, Linux (BOSS), Android",ttp:"Malicious PDFs/LNKs dropping CrimsonRAT & Poseidon Linux ELF implants",s:"Defense, Gov, Education, Diplomatic"},
+{g:"MuddyWater (Mango Sandstorm)",n:"Iran (MOIS)",c:"africa",os:"Windows, Linux",ttp:"T1219 Legitimate RMM abuse (Atera, SimpleHelp, ScreenConnect); Exchange/web N-days",s:"Telecoms, Gov, Energy, Aviation (N/E Africa)"},
+{g:"BackdoorDiplomacy",n:"China-Nexus",c:"africa",os:"Windows, Linux",ttp:"T1190 Unpatched Exchange & web servers; Turian backdoor & Quarian RAT",s:"Foreign Ministries, Telecoms, Embassies"},
+{g:"Earth Lusca (TAG-22)",n:"China-Nexus",c:"africa",os:"Windows, Linux",ttp:"T1189 Watering-hole attacks; N-day web exploits; Cobalt Strike & Linux SprySOCKS",s:"Gov, Telecoms, Media, FinTech"},
+{g:"Lazarus Group (BlueNoroff)",n:"North Korea (RGB)",c:"africa",os:"Windows, macOS",ttp:"T1078 Targeted bank admin spear-phishing; SWIFT & interbank transfer compromise",s:"Banking, Central Banks, Finance"},
+{g:"Blind Eagle (APT-C-36)",n:"South America-Nexus",c:"south america",os:"Windows",ttp:"T1566 Tax/gov spear-phishing; VBScript/PowerShell stagers; AsyncRAT, njRAT, BitRAT",s:"Finance, Gov, Energy, Manufacturing"},
+{g:"Machete (APT-C-43)",n:"Spanish-Speaking",c:"south america",os:"Windows",ttp:"T1059.006 Modular Python espionage framework; GIS & military document exfiltration",s:"Military, Intelligence, Gov, Telecoms"},
+{g:"Salt Typhoon (Earth Estries)",n:"China (State)",c:"south america",os:"Windows, Linux, Routers",ttp:"T1190 Network appliance & Exchange exploits; Demodex rootkit & GhostSpider",s:"Telecoms, Gov, Tech"},
+{g:"Lazarus Group (BlueNoroff)",n:"North Korea (RGB)",c:"south america",os:"Windows, macOS",ttp:"Malicious ISO/DMG lures; macOS RustBucket & Windows AppleJeus implants",s:"Banking, Crypto Exchanges, FinTech"},
+{g:"APT40 (Leviathan)",n:"China (MSS)",c:"oceania",os:"Windows, Linux, Edge",ttp:"T1190 Rapid N-day weaponization (hours post-PoC); T1505.003 web shells on SOHO/VPNs",s:"Defense, Maritime, Gov, Higher Ed, Health"},
+{g:"Volt Typhoon (Vanguard Panda)",n:"China (State)",c:"oceania",os:"Linux (Edge), Windows",ttp:"T1003 LotL credential dumping & pre-positioning via compromised edge routers",s:"Energy, Comms, Utilities, Maritime"},
+{g:"Lazarus Group (Diamond Sleet)",n:"North Korea (RGB)",c:"oceania",os:"Windows, macOS, Linux",ttp:"T1566.003 LinkedIn recruiter lures with trojanized coding assessments",s:"Aerospace, Defense, Tech, Finance"}
+];
+function renderAPTs(cont){
+  const list=cont==="world"?aptData:aptData.filter(a=>a.c===cont);
+  document.getElementById("apt-title").textContent=(cont==="world"?"GLOBAL ACTIVE APT GROUPS ("+list.length+" TRACKED)":cont.toUpperCase()+" ACTIVE APT GROUPS ("+list.length+" TRACKED)")+" // MITRE ATT&CK PROFILE";
+  const tb=document.getElementById("apt-tbody"); tb.innerHTML="";
+  list.forEach(a=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td style="color:#f8fafc;font-weight:600">${a.g}</td><td style="color:#fb7185">${a.n}</td><td style="color:#94a3b8;text-transform:uppercase">${a.c}</td><td style="color:#38bdf8">${a.os}</td><td style="color:#e2e8f0;font-size:.76rem">${a.ttp}</td><td style="color:#cbd5e1;font-size:.76rem">${a.s}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
 renderMap("all","world");
 </script>
