@@ -1,6 +1,72 @@
 ---
 layout: default
 ---
+
+<style>
+.threat-radar-hero {
+  background: url('{{ "/assets/images/banner-kev.jpg" | relative_url }}') center/cover no-repeat;
+  border-bottom: 2px solid #e11d48;
+  box-shadow: 0 4px 24px rgba(225, 29, 72, 0.25);
+  margin-bottom: 2rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.threat-radar-overlay {
+  background: linear-gradient(135deg, rgba(10, 12, 16, 0.80) 0%, rgba(10, 12, 16, 0.55) 100%),
+              repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px);
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #f8fafc;
+}
+.threat-radar-overlay h1 {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 2.75rem;
+  letter-spacing: 0.12em;
+  margin: 0.75rem 0 0.5rem;
+  color: #ffffff;
+}
+.threat-radar-overlay h1 span { color: #e11d48; }
+.threat-radar-overlay p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  color: #fca5a5;
+  background: rgba(15, 10, 12, 0.85);
+  border: 1px solid rgba(225, 29, 72, 0.55);
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #e11d48;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #e11d48;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.25); }
+}
+</style>
+
+<section class="threat-radar-hero">
+  <div class="threat-radar-overlay">
+    <span class="live-badge"><span class="pulse-dot"></span> LIVE CISA KEV &amp; THREAT FEED</span>
+    <h1>THREAT<span>BRIEF</span></h1>
+    <p>Daily Top 20 CISA KEV tracking, active exploitation intelligence, and AI cybersecurity briefings.</p>
+  </div>
+</section>
+
 {% assign latest_post = site.posts.first %}
 
 <div class="dr-layout">
