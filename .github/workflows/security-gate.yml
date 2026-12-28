@@ -1,0 +1,17 @@
+name: Post Security Gate
+on:
+  push:
+    paths:
+      - '_posts/**'
+jobs:
+  scan-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block XSS and injected scripts in posts
+        run: |
+          if grep -rnEi '<script|<iframe|<object|<embed|javascript:|on(load|error|click)=' _posts/; then
+            echo "SECURITY ALERT: Potentially malicious HTML/JS detected in _posts/!"
+            exit 1
+          fi
+          echo "PASS: No injected scripts or unsafe handlers found in _posts/."
