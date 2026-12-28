@@ -65,12 +65,12 @@ permalink: /ai-cybersecurity/
 
 {% assign ai_posts = site.categories['ai-cybersecurity'] %}
 {% if ai_posts and ai_posts.size > 0 %}
-  {% for post in ai_posts %}
-    <div class="ai-post-item">
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <div class="ai-post-meta">{{ post.date | date: "%B %d, %Y" }}</div>
-    </div>
-  {% endfor %}
+{% for post in ai_posts %}
+<div class="ai-post-item">
+<a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+<div class="ai-post-meta">{{ post.date | date: "%B %d, %Y" }}</div>
+</div>
+{% endfor %}
 {% else %}
   <p style="color:#8b949e;">No dedicated AI Cybersecurity briefings published yet. Automated coverage will populate here on the next pipeline run.</p>
 {% endif %}
