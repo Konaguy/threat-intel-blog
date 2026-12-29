@@ -60,7 +60,7 @@ permalink: /breach-report/
   <!-- Executive Telemetry KPI Cards -->
   <div class="br-kpis">
     <div class="br-kpi"><div class="br-kpi-val" id="kpi-total">18</div><div class="br-kpi-lbl">Confirmed Breaches</div></div>
-    <div class="br-kpi cyan"><div class="br-kpi-val">9</div><div class="br-kpi-lbl">Industries Tracked</div></div>
+    <div class="br-kpi cyan"><div class="br-kpi-val">10</div><div class="br-kpi-lbl">Industries Tracked</div></div>
     <div class="br-kpi rose"><div class="br-kpi-val" id="kpi-actors">10+</div><div class="br-kpi-lbl">Attributed Threat Actors</div></div>
     <div class="br-kpi amber"><div class="br-kpi-val">470M+</div><div class="br-kpi-lbl">Est. Records Impacted</div></div>
   </div>
@@ -104,6 +104,7 @@ permalink: /breach-report/
       <a href="#retail" class="br-btn" data-ind="retail">RETAIL &amp; HOSPITALITY</a>
       <a href="#tech" class="br-btn" data-ind="tech">TECH &amp; SAAS</a>
       <a href="#energy" class="br-btn" data-ind="energy">ENERGY &amp; INFRA</a>
+      <a href="#legal" class="br-btn" data-ind="legal">LEGAL</a>
     </div>
     <input id="br-search" class="br-search" type="text" placeholder="Search org, actor, or vector...">
   </div>
@@ -118,7 +119,7 @@ const breaches = {{ site.data.breaches_2026 | jsonify }};
 const indOrder=[
   ["government","Government"],["finance","Finance"],["banking","Banking"],
   ["healthcare","Healthcare"],["telecoms","Telecoms"],["insurance","Insurance"],
-  ["retail","Retail & Hosp."],["tech","Tech & SaaS"],["energy","Energy & Infra"]
+  ["retail","Retail & Hosp."],["tech","Tech & SaaS"],["energy","Energy & Infra"],["legal","Legal"]
 ];
 
 let activeInd="all";

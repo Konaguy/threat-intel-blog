@@ -191,7 +191,7 @@
     "vec": "Data Exfiltration & Extortion",
     "vecCat": "ransomware",
     "impact": "2M+ business and personal records leaked after ransom refusal.",
-    "summary": "ShinyHunters stole over two million records—including contact details and internal business documents—from Crunchbase and leaked them publicly when the company refused to pay.",
+    "summary": "ShinyHunters stole over two million records\u2014including contact details and internal business documents\u2014from Crunchbase and leaked them publicly when the company refused to pay.",
     "infoUrl": "https://www.depthsecurity.com/notable-cyberattacks-2026/"
   },
   {
@@ -232,5 +232,44 @@
     "impact": "~30 energy grid sites targeted; operational technology disrupted and equipment damaged.",
     "summary": "Russia-linked threat group Electrum conducted a coordinated attack across roughly 30 sites connected to Poland's energy grid, damaging industrial equipment and disrupting OT systems.",
     "infoUrl": "https://www.depthsecurity.com/notable-cyberattacks-2026/"
+  },
+  {
+    "org": "Kirkland & Ellis",
+    "date": "Oct 2026",
+    "ind": "legal",
+    "indLabel": "Legal",
+    "actor": "Social Engineering Threat Actor (UNC3753 / Chatty Spider Pattern)",
+    "actorUrl": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+    "vec": "Fake IT Support / Social Engineering",
+    "vecCat": "cloud",
+    "impact": "Unauthorized access to network files containing personal information; disclosed to California regulators in Dec 2026.",
+    "summary": "An unauthorized party deceived firm personnel by misrepresenting their identity to gain access to network files, part of a 2026 wave of vishing and fake IT support intrusions targeting BigLaw.",
+    "infoUrl": "https://insight.tmcnet.com/insight/large-law-firms-reporting-data-breaches-more-than-double-in-2026-7431a7"
+  },
+  {
+    "org": "Blank Rome",
+    "date": "May 2026",
+    "ind": "legal",
+    "indLabel": "Legal",
+    "actor": "Silent Ransom Group (Chatty Spider / UNC3753 Pattern)",
+    "actorUrl": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+    "vec": "IT Impersonation / External Cloud Transfer",
+    "vecCat": "cloud",
+    "impact": "Attorney persuaded to upload sensitive documents to an external Google Drive; contained within 2 hours.",
+    "summary": "A caller impersonating internal IT support convinced an attorney to transfer documents to an external Google Drive account before security teams disconnected the device and deleted the files.",
+    "infoUrl": "https://insight.tmcnet.com/insight/large-law-firms-reporting-data-breaches-more-than-double-in-2026-7431a7"
+  },
+  {
+    "org": "DVMB (French Law Firm)",
+    "date": "Dec 2026",
+    "ind": "legal",
+    "indLabel": "Legal",
+    "actor": "Anubis Ransomware",
+    "actorUrl": "https://therecord.media/france-cyberattack-ransomware-anubis",
+    "vec": "Ransomware & Data Extortion",
+    "vecCat": "ransomware",
+    "impact": "Confirmed cyberattack on Paris-based law firm representing high-profile corporate and individual clients.",
+    "summary": "Financially motivated ransomware and extortion group Anubis claimed an attack against French law firm DVMB, which confirmed the cyberattack in late December 2026.",
+    "infoUrl": "https://therecord.media/france-cyberattack-ransomware-anubis"
   }
 ]
