@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.plot.ly; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.plot.ly; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.plot.ly; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.plot.ly https://api.counterapi.dev; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <meta charset="UTF-8">
@@ -145,5 +145,72 @@
       <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; Automated Daily Threat Intelligence</p>
     </div>
   </footer>
+
+<div id="tb-telemetry-bar" style="background:#090b10;border-top:1px solid #1e293b;padding:.75rem 1rem;margin-top:2rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.1rem;letter-spacing:.04em">
+  <span style="color:#10b981;font-weight:700">● LIVE TELEMETRY</span>
+  <span>ACCESSES: <strong id="tb-visits" style="color:#f8fafc">--</strong></span>
+  <span>ENGAGED INTERACTIONS: <strong id="tb-engaged" style="color:#38bdf8">--</strong></span>
+  <span>ENGAGEMENT RATE: <strong id="tb-rate" style="color:#fb7185">--</strong></span>
+</div>
+<script>
+(function(){
+  const NS="konaguy-threatbrief-2026";
+  const BASE="https://api.counterapi.dev/v1/"+NS;
+  let visits=0, engaged=0;
+
+  function render(){
+    const vEl=document.getElementById("tb-visits");
+    const eEl=document.getElementById("tb-engaged");
+    const rEl=document.getElementById("tb-rate");
+    if(vEl) vEl.textContent=visits.toLocaleString();
+    if(eEl) eEl.textContent=engaged.toLocaleString();
+    if(rEl) rEl.textContent=visits>0 ? Math.min(100,Math.round((engaged/visits)*100))+"%" : "0%";
+  }
+
+  async function hit(key, inc){
+    try{
+      const url=inc ? `${BASE}/${key}/up` : `${BASE}/${key}/`;
+      const res=await fetch(url);
+      if(!res.ok) return 0;
+      const data=await res.json();
+      return typeof data.count==="number" ? data.count : 0;
+    }catch(e){ return 0; }
+  }
+
+  // Count 1 access per browser session
+  const visited=sessionStorage.getItem("tb_visited");
+  hit("accesses", !visited).then(c=>{
+    visits=c;
+    if(!visited) sessionStorage.setItem("tb_visited","1");
+    render();
+  });
+
+  // Read current engaged interactions count
+  hit("engaged", false).then(c=>{ engaged=c; render(); });
+
+  // Count 1 engaged interaction per session when user clicks filters, links, map, or searches
+  function recordInteraction(){
+    if(sessionStorage.getItem("tb_engaged")) return;
+    sessionStorage.setItem("tb_engaged","1");
+    hit("engaged", true).then(c=>{
+      if(c>0) engaged=c;
+      render();
+    });
+  }
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("a, button, .br-bar-row, .regional-table tbody tr, .js-plotly-plot")){
+      recordInteraction();
+    }
+  }, {passive:true});
+
+  document.addEventListener("input", function(e){
+    if(e.target.matches("input[type='text'], input[type='search']")){
+      recordInteraction();
+    }
+  }, {passive:true});
+})();
+</script>
+
 </body>
 </html>
