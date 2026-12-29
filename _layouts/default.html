@@ -5,7 +5,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="THREATBRIEF RSS Feed" href="{{ '/feed.xml' | relative_url }}">
@@ -26,6 +26,92 @@
       header nav, .site-nav, nav {
         flex-wrap: wrap !important;
         gap: 0.65rem 1rem !important;
+      }
+    }
+  </style>
+  <style id="mobile-responsive-pack">
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    img, svg, iframe { max-width: 100%; height: auto; }
+
+    /* Responsive Markdown tables across all posts & CISA KEV briefings */
+    main table:not(.w50-table):not(.regional-table),
+    article table:not(.w50-table):not(.regional-table) {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-collapse: collapse;
+    }
+
+    /* iPad & Tablet (<= 1024px) */
+    @media (max-width: 1024px) {
+      header, .site-header {
+        padding-left: max(1rem, env(safe-area-inset-left)) !important;
+        padding-right: max(1rem, env(safe-area-inset-right)) !important;
+      }
+      header nav, .site-nav, nav {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        gap: 0.9rem !important;
+        padding-bottom: 0.25rem !important;
+        max-width: 100% !important;
+      }
+      header nav::-webkit-scrollbar, .site-nav::-webkit-scrollbar, nav::-webkit-scrollbar {
+        display: none;
+      }
+      header nav a, .site-nav a, nav a {
+        padding: 0.35rem 0.2rem !important;
+        white-space: nowrap !important;
+      }
+      .br-grid, .br-graphics {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
+      }
+    }
+
+    /* iPhone & Android Phones (<= 768px) */
+    @media (max-width: 768px) {
+      body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      main, .container, .wrapper {
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+      }
+      .br-wrap, .w50-wrap, .tmap-container {
+        padding: 1rem 0.85rem !important;
+        border-radius: 6px !important;
+      }
+      .br-title, .w50-title { font-size: 1.2rem !important; }
+      .br-kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 0.6rem !important; }
+      .br-kpi { padding: 0.7rem 0.75rem !important; }
+      .br-kpi-val { font-size: 1.2rem !important; }
+      .br-grid, .br-graphics { grid-template-columns: 1fr !important; }
+      .br-bar-row { grid-template-columns: 105px 1fr 26px !important; font-size: 0.7rem !important; }
+      .br-vec-legend { grid-template-columns: 1fr !important; }
+
+      /* Prevent iOS Safari auto-zoom on search inputs (requires >= 16px) */
+      input[type="text"], input[type="search"], .w50-search, .br-search {
+        font-size: 16px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+
+      /* Comfortable touch targets for filter buttons */
+      .br-btn, .w50-btn, .cont-btn, .os-btn {
+        min-height: 36px !important;
+        padding: 0.45rem 0.7rem !important;
+        font-size: 0.74rem !important;
+      }
+
+      /* Keep Plotly Threat Map proportional on portrait phones */
+      #threat-map-plot, .js-plotly-plot {
+        min-height: 320px !important;
+        max-height: 55vh !important;
       }
     }
   </style>
