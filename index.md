@@ -85,7 +85,7 @@ layout: default
 
     <h2 id="archive" class="dr-section-heading">Recent Threat Briefings</h2>
     <div class="dr-grid">
-      {% for post in site.posts offset:1 %}
+      {% for post in site.posts %}
       <article class="dr-card">
         <span class="dr-tag">{{ post.categories | first | default: "CISA KEV" | upcase }}</span>
         <h3 class="dr-card-title">
@@ -139,7 +139,7 @@ layout: default
 <span class="rb-count">LATEST ARCHIVE</span>
 </div>
 <div class="rb-grid">
-{% for post in site.posts offset:1 limit:12 %}
+{% for post in site.posts limit:12 %}
 <article class="rb-card">
 <div>
 <div class="rb-meta">{{ post.date | date: "%B %d, %Y" }}</div>
