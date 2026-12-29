@@ -112,3 +112,45 @@ layout: default
     </div>
   </aside>
 </div>
+
+<style>
+.rb-wrap{margin:2rem 0 2.5rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.rb-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:.65rem;margin-bottom:1.15rem}
+.rb-title{margin:0;font-family:'JetBrains Mono',monospace;font-size:1.1rem;letter-spacing:.08em;color:#f8fafc;text-transform:uppercase}
+.rb-title span{color:#e11d48}
+.rb-count{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#38bdf8}
+.rb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem}
+.rb-card{background:#0f141e;border:1px solid #1e293b;border-top:2px solid #334155;border-radius:6px;padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s,transform .15s}
+.rb-card:hover{border-top-color:#e11d48;transform:translateY(-2px)}
+.rb-meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#94a3b8;margin-bottom:.45rem}
+.rb-card h3{margin:0 0 .55rem;font-size:1.02rem;line-height:1.35}
+.rb-card h3 a{color:#f8fafc;text-decoration:none}
+.rb-card h3 a:hover{color:#e11d48}
+.rb-cats{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.65rem}
+.rb-cat{font-family:'JetBrains Mono',monospace;font-size:.66rem;padding:.12rem .42rem;border-radius:3px;text-transform:uppercase;background:rgba(225,29,72,.14);color:#fca5a5;border:1px solid rgba(225,29,72,.35)}
+.rb-excerpt{font-size:.84rem;color:#cbd5e1;line-height:1.5;margin:0 0 .9rem}
+.rb-read{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#38bdf8;text-decoration:none;border-bottom:1px dotted #38bdf8;align-self:flex-start}
+.rb-read:hover{color:#fff}
+</style>
+
+<section id="recent-briefings-grid" class="rb-wrap">
+<div class="rb-head">
+<h2 class="rb-title">// RECENT <span>INTELLIGENCE BRIEFINGS</span></h2>
+<span class="rb-count">LATEST ARCHIVE</span>
+</div>
+<div class="rb-grid">
+{% for post in site.posts offset:1 limit:12 %}
+<article class="rb-card">
+<div>
+<div class="rb-meta">{{ post.date | date: "%B %d, %Y" }}</div>
+<h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+<div class="rb-cats">
+{% for cat in post.categories %}<span class="rb-cat">{{ cat }}</span>{% endfor %}
+</div>
+<p class="rb-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
+</div>
+<a class="rb-read" href="{{ post.url | relative_url }}">READ FULL BRIEFING ↗</a>
+</article>
+{% endfor %}
+</div>
+</section>
