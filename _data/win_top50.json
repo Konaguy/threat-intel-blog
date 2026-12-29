@@ -1,0 +1,361 @@
+{
+  "last_updated": "December 29, 2026",
+  "releases": [
+    "2026-Dec",
+    "Dec-2026",
+    "2026-Nov"
+  ],
+  "count": 50,
+  "items": [
+    [
+      "CVE-2026-142748",
+      "Win 11 / Server",
+      ".NET Framework Remote Code Execution Vulnerability (EXPLOITED | CVSS 9.8)",
+      "Critical",
+      "PRIORITY ZERO-DAY: Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server. Monitor endpoints for active exploitation."
+    ],
+    [
+      "CVE-2026-105519",
+      "Win 11 / Server",
+      "Microsoft Internet Information Services Remote Code Execution Vulnerability (EXPLOITED | CVSS 8.1)",
+      "Critical",
+      "PRIORITY ZERO-DAY: Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server. Monitor endpoints for active exploitation."
+    ],
+    [
+      "CVE-2026-132566",
+      "Win 11 / Server",
+      "Windows Kerberos Remote Code Execution Vulnerability (CVSS 9.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-135352",
+      "Win 11 / Server",
+      "Microsoft QUIC Remote Code Execution Vulnerability (CVSS 9.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-135353",
+      "Win 11 / Server",
+      "Windows OLE Remote Code Execution Vulnerability (CVSS 9.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-112967",
+      "Windows 11",
+      "Windows Xbox Live Networking Service Remote Code Execution Vulnerability (CVSS 9.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Windows 11."
+    ],
+    [
+      "CVE-2026-116928",
+      "Win 11 / Server",
+      "Windows Search Remote Code Execution Vulnerability (CVSS 9.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119958",
+      "Win 11 / Server",
+      "Windows LDAP - Lightweight Directory Access Protocol Remote Code Execution Vulnerability (CVSS 9.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-144371",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 9.0)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122205",
+      "Win 11 / Server",
+      "Microsoft Windows Codecs Library Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122208",
+      "Windows 11",
+      "Windows App Client for Windows Desktop Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Windows 11."
+    ],
+    [
+      "CVE-2026-126515",
+      "Win 11 / Server",
+      "Windows Imaging Component Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-128283",
+      "Win 11 / Server",
+      "Microsoft Graphics Component Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-129200",
+      "Win 11 / Server",
+      "Windows CNG Key Isolation Service Elevation of Privilege Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-142730",
+      "Win 11 / Server",
+      "Microsoft Windows Codecs Library Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-114169",
+      "Windows 11",
+      "Windows Raw Image Extension Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Windows 11."
+    ],
+    [
+      "CVE-2026-118146",
+      "Win 11 / Server",
+      "Windows Active Directory Domain Services Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-118148",
+      "Win 11 / Server",
+      "Active Directory Domain Services Elevation of Privilege Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119969",
+      "Win 11 / Server",
+      "Graphic Fonts Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-125136",
+      "Windows 11",
+      "Windows Network Connected Devices Auto-Setup Service Remote Code Execution Vulnerability (CVSS 8.8)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Windows 11."
+    ],
+    [
+      "CVE-2026-116711",
+      "Win 11 / Server",
+      "Windows Hyper-V Remote Code Execution Vulnerability (CVSS 8.2)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-118281",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.2)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119973",
+      "Win 11 / Server",
+      "Windows Hyper-V Remote Code Execution Vulnerability (CVSS 8.2)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122215",
+      "Win 11 / Server",
+      "Windows Cryptographic Services Remote Code Execution Vulnerability (CVSS 8.2)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-145330",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.2)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-113753",
+      "Windows 11",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.2)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Windows 11."
+    ],
+    [
+      "CVE-2026-122199",
+      "Win 11 / Server",
+      "Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122206",
+      "Windows Server",
+      "Windows DNS Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Windows Server."
+    ],
+    [
+      "CVE-2026-122217",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122275",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122277",
+      "Win 11 / Server",
+      "Windows Hyper-V Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-125602",
+      "Win 11 / Server",
+      "Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-129192",
+      "Win 11 / Server",
+      "Line Printer Daemon Service (LPD) Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-139922",
+      "Win 11 / Server",
+      "Microsoft QUIC Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-142747",
+      "Windows Server",
+      "Windows DNS Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Windows Server."
+    ],
+    [
+      "CVE-2026-109459",
+      "Win 11 / Server",
+      "Windows Message Queuing Queue Manager Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-113862",
+      "Win 11 / Server",
+      "Windows Network Address Translation (NAT) Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-116710",
+      "Win 11 / Server",
+      "Windows Message Queuing Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-118737",
+      "Win 11 / Server",
+      "Remote Procedure Call Runtime Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119951",
+      "Windows Server",
+      "Windows Deployment Services Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Windows Server."
+    ],
+    [
+      "CVE-2026-119952",
+      "Win 11 / Server",
+      "Windows Schannel Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119961",
+      "Win 11 / Server",
+      "Windows Internet Information Services Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119962",
+      "Win 11 / Server",
+      "Windows CredSSP Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119963",
+      "Win 11 / Server",
+      "Windows Message Queuing Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119964",
+      "Win 11 / Server",
+      "Windows Message Queuing Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-119967",
+      "Win 11 / Server",
+      "Windows Message Queuing Queue Manager Remote Code Execution Vulnerability (CVSS 8.1)",
+      "Critical",
+      "Apply 2026-Nov Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-144368",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.0)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-144369",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 8.0)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-122201",
+      "Win 11 / Server",
+      "Windows Hyper-V Elevation of Privilege Vulnerability (CVSS 7.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ],
+    [
+      "CVE-2026-128287",
+      "Win 11 / Server",
+      "Windows SymCrypt Elevation of Privilege Vulnerability (CVSS 7.8)",
+      "Critical",
+      "Apply 2026-Dec Patch Tuesday cumulative security update for Win 11 / Server."
+    ]
+  ]
+}
