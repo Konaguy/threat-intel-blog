@@ -1,5 +1,5 @@
 {
-  "last_updated": "December 30, 2026 02:19 UTC",
+  "last_updated": "December 30, 2026 18:54 UTC",
   "cve_count": 35,
   "research_count": 8,
   "cves": [
@@ -321,6 +321,42 @@
   ],
   "research": [
     {
+      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+      "published": "2026-12-29",
+      "summary": "Multi-tenant agent memory systems face a security property distinct from cross-tenant leakage: even when access control is enforced and every retrieved fragment carries valid provenance to a real record in a real tenant, the agent's downstr...",
+      "url": "http://arxiv.org/abs/2612.46914v1"
+    },
+    {
+      "title": "Certify What You Do Not Measure: Audited Drift Certificates for Prompt-Editing Agents",
+      "published": "2026-12-29",
+      "summary": "Self-improving agents rewrite their own prompts or code, and an edit can change behaviour that no test covers. For example, a model that rewrites its own news-classifier prompt is checked on fixed clean articles, but an edit may silently ch...",
+      "url": "http://arxiv.org/abs/2612.46720v1"
+    },
+    {
+      "title": "MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis",
+      "published": "2026-12-29",
+      "summary": "Model Context Protocol (MCP) connects AI agents to external systems, but vulnerabilities in otherwise trusted server code can expose sensitive operations to untrusted inputs. Detecting such flaws is challenging because inputs arrive through...",
+      "url": "http://arxiv.org/abs/2612.46434v1"
+    },
+    {
+      "title": "Anonymous Authorization and Multilevel Delegation for Autonomous Agents",
+      "published": "2026-12-29",
+      "summary": "When delegating tasks, autonomous agents must grant only permissions they hold and conserve a shared budget across branches. To protect privacy, an independent service must validate the prior grant, check each delegation's scope and budget ...",
+      "url": "http://arxiv.org/abs/2612.46407v1"
+    },
+    {
+      "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
+      "published": "2026-12-29",
+      "summary": "Detect-then-remove defenses protect language model agents from indirect prompt injection by stripping suspicious spans from untrusted tool outputs. These spans can also contain facts essential to the task. We show how this overlap turns san...",
+      "url": "http://arxiv.org/abs/2612.46389v1"
+    },
+    {
+      "title": "CanaryIPI: Turning Model Susceptibility into a Defense against Visual Indirect Prompt Injection",
+      "published": "2026-12-29",
+      "summary": "Applications built on Vision-Language Models (VLMs) often rely on untrusted external images to support user tasks, making them vulnerable to visual indirect prompt injection (IPI), in which malicious instructions embedded in images may hija...",
+      "url": "http://arxiv.org/abs/2612.46006v1"
+    },
+    {
       "title": "Domain-Specific Attacks are Necessary for Measuring Agent Robustness",
       "published": "2026-12-29",
       "summary": "Agent capabilities are benchmarked across diverse tasks and harnesses for a holistic evaluation, yet agent robustness is still largely evaluated using general-purpose harmful-query benchmarks. Further, adversarial attacks are developed and ...",
@@ -331,42 +367,6 @@
       "published": "2026-12-29",
       "summary": "Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. This collaboration allows attacks to reach agents with broader permissions through me...",
       "url": "http://arxiv.org/abs/2612.45723v1"
-    },
-    {
-      "title": "Provable Purchase: Verified Authorization and Evidence for Card Disputes",
-      "published": "2026-12-28",
-      "summary": "By the time a chargeback reaches an acquirer, the purchase may be weeks old, and the merchant has a short window to explain what happened using records scattered across checkout, payment processing, fulfillment and customer service systems....",
-      "url": "http://arxiv.org/abs/2612.45670v1"
-    },
-    {
-      "title": "GhostRepo: Benchmarking Repository Reconstruction from Coding-Agent Sessions",
-      "published": "2026-12-28",
-      "summary": "Cloud coding agents send directory listings, searches, and code from a private repository to an inference provider that can retain and link sessions. A repository's skeleton, its file paths and definition names, shows what a team is buildin...",
-      "url": "http://arxiv.org/abs/2612.45632v1"
-    },
-    {
-      "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
-      "published": "2026-12-28",
-      "summary": "LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous overreach. Policy guards may rely on...",
-      "url": "http://arxiv.org/abs/2612.45306v1"
-    },
-    {
-      "title": "EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences",
-      "published": "2026-12-28",
-      "summary": "Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank details yet fail to redirect a single payment because it misunderstands the organization's settlement r...",
-      "url": "http://arxiv.org/abs/2612.45258v1"
-    },
-    {
-      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
-      "published": "2026-12-28",
-      "summary": "Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We pr...",
-      "url": "http://arxiv.org/abs/2612.45199v1"
-    },
-    {
-      "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
-      "published": "2026-12-28",
-      "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-we...",
-      "url": "http://arxiv.org/abs/2612.45073v1"
     }
   ]
 }
