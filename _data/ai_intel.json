@@ -1,0 +1,372 @@
+{
+  "last_updated": "December 30, 2026 02:19 UTC",
+  "cve_count": 35,
+  "research_count": 8,
+  "cves": [
+    {
+      "id": "CVE-2026-59719",
+      "package": "vllm",
+      "severity": "High",
+      "cvss": 0.0,
+      "published": "2026-12-16",
+      "summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+      "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv"
+    },
+    {
+      "id": "CVE-2026-59718",
+      "package": "vllm",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "published": "2026-12-16",
+      "summary": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+      "url": "https://github.com/advisories/GHSA-984c-w4rc-mv87"
+    },
+    {
+      "id": "CVE-2026-126195",
+      "package": "ray",
+      "severity": "High",
+      "cvss": 8.0,
+      "published": "2026-12-09",
+      "summary": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+      "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7"
+    },
+    {
+      "id": "CVE-2026-145808",
+      "package": "transformers",
+      "severity": "High",
+      "cvss": 7.5,
+      "published": "2026-12-06",
+      "summary": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
+      "url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6"
+    },
+    {
+      "id": "CVE-2026-134825",
+      "package": "gradio",
+      "severity": "High",
+      "cvss": 6.5,
+      "published": "2026-11-23",
+      "summary": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
+      "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq"
+    },
+    {
+      "id": "CVE-2026-115563",
+      "package": "mcp",
+      "severity": "High",
+      "cvss": 7.5,
+      "published": "2026-11-19",
+      "summary": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "url": "https://github.com/advisories/GHSA-qx49-fqc8-xw99"
+    },
+    {
+      "id": "CVE-2026-115915",
+      "package": "vllm",
+      "severity": "High",
+      "cvss": 8.1,
+      "published": "2026-10-28",
+      "summary": "vLLM: Untrusted EPS inputs can trigger denial of service or Ghostscript RCE",
+      "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h"
+    },
+    {
+      "id": "CVE-2026-115912",
+      "package": "vllm",
+      "severity": "High",
+      "cvss": 7.5,
+      "published": "2026-10-28",
+      "summary": "vLLM: Public multimodal SHM handle forgery reaches worker-side `pickle.loads()` with insecure serialization disabled",
+      "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w"
+    },
+    {
+      "id": "CVE-2026-115913",
+      "package": "vllm",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "published": "2026-10-28",
+      "summary": "vLLM: Phi-4 multimodal audio encoder materializes and retains full attention matrices: a single max-length audio OOM-crashes the vLLM engine",
+      "url": "https://github.com/advisories/GHSA-8397-8qf6-f2gm"
+    },
+    {
+      "id": "CVE-2026-115914",
+      "package": "vllm",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "published": "2026-10-28",
+      "summary": "vLLM DeepSeek-OCR image processing vulnerable to denial of service",
+      "url": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx"
+    },
+    {
+      "id": "CVE-2026-115916",
+      "package": "vllm",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "published": "2026-10-28",
+      "summary": "vLLM: Out-of-vocabulary prompt token id passes input validation and triggers a CUDA device-side assert (engine crash / DoS)",
+      "url": "https://github.com/advisories/GHSA-q97c-p368-75c4"
+    },
+    {
+      "id": "CVE-2026-115917",
+      "package": "vllm",
+      "severity": "Low",
+      "cvss": 3.4,
+      "published": "2026-10-28",
+      "summary": "vLLM: Permissive default CORS origins allow cross-origin requests to the vLLM HTTP server",
+      "url": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh"
+    },
+    {
+      "id": "CVE-2026-114612",
+      "package": "litellm",
+      "severity": "High",
+      "cvss": 9.9,
+      "published": "2026-10-27",
+      "summary": "LiteLLM: Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key",
+      "url": "https://github.com/advisories/GHSA-7hp6-4w63-5g45"
+    },
+    {
+      "id": "GHSA-g5ff-637f-6q2m",
+      "package": "litellm",
+      "severity": "High",
+      "cvss": 8.1,
+      "published": "2026-10-27",
+      "summary": "LiteLLM: internal_user_viewer arbitrary local file read via `vertex_ai_credentials`",
+      "url": "https://github.com/advisories/GHSA-g5ff-637f-6q2m"
+    },
+    {
+      "id": "CVE-2026-116684",
+      "package": "mcp",
+      "severity": "Medium",
+      "cvss": 6.8,
+      "published": "2026-10-27",
+      "summary": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server",
+      "url": "https://github.com/advisories/GHSA-w4fh-qvv9-3v23"
+    },
+    {
+      "id": "GHSA-hhww-mrg2-969h",
+      "package": "litellm",
+      "severity": "Medium",
+      "cvss": 6.8,
+      "published": "2026-10-27",
+      "summary": "LiteLLM vulnerable to reflected XSS in /sso/debug/callback",
+      "url": "https://github.com/advisories/GHSA-hhww-mrg2-969h"
+    },
+    {
+      "id": "CVE-2026-116686",
+      "package": "mcp",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "published": "2026-10-27",
+      "summary": "Model Context Protocol Python SDK: Client fetched server-chosen $ref URLs while validating tool results against output schemas",
+      "url": "https://github.com/advisories/GHSA-rwrf-2pqf-9j8j"
+    },
+    {
+      "id": "CVE-2026-116685",
+      "package": "mcp",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "published": "2026-10-27",
+      "summary": "Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects carrying custom headers and bodies",
+      "url": "https://github.com/advisories/GHSA-5h93-6whr-6q8j"
+    },
+    {
+      "id": "CVE-2026-59951",
+      "package": "mcp",
+      "severity": "Medium",
+      "cvss": 7.5,
+      "published": "2026-10-15",
+      "summary": "MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion",
+      "url": "https://github.com/advisories/GHSA-84m7-p3x7-pcfv"
+    },
+    {
+      "id": "CVE-2026-84377",
+      "package": "litellm",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "published": "2026-09-30",
+      "summary": "LiteLLM: Authenticated SSRF and provider-credential exfiltration via unvalidated request-body routing parameters",
+      "url": "https://github.com/advisories/GHSA-3cv6-jpf6-8222"
+    },
+    {
+      "id": "CVE-2026-89032",
+      "package": "litellm",
+      "severity": "High",
+      "cvss": 7.7,
+      "published": "2026-09-25",
+      "summary": "LiteLLM: semantic cache can return cross-tenant responses",
+      "url": "https://github.com/advisories/GHSA-237m-2qxv-ww7c"
+    },
+    {
+      "id": "CVE-2026-59823",
+      "package": "litellm",
+      "severity": "Medium",
+      "cvss": 0.0,
+      "published": "2026-09-17",
+      "summary": "LiteLLM Proxy has server-side request forgery via the `user_config` request parameter",
+      "url": "https://github.com/advisories/GHSA-hx8v-g79f-8w5f"
+    },
+    {
+      "id": "CVE-2026-80047",
+      "package": "transformers",
+      "severity": "High",
+      "cvss": 7.8,
+      "published": "2026-09-01",
+      "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+      "url": "https://github.com/advisories/GHSA-x9r9-c232-4q39"
+    },
+    {
+      "id": "CVE-2026-37004",
+      "package": "litellm",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "published": "2026-08-27",
+      "summary": "LiteLLM vulnerable to server-side template injection in the /prompts/test endpoint",
+      "url": "https://github.com/advisories/GHSA-6wvf-77m9-58rm"
+    },
+    {
+      "id": "CVE-2026-9856",
+      "package": "transformers",
+      "severity": "High",
+      "cvss": 7.1,
+      "published": "2026-08-02",
+      "summary": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+      "url": "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w"
+    },
+    {
+      "id": "CVE-2026-57516",
+      "package": "ray",
+      "severity": "High",
+      "cvss": 8.8,
+      "published": "2026-07-24",
+      "summary": "Ray: Arbitrary code execution via ray.data.read_webdataset default decoder: pickle.loads(value) and torch.load(weights_only=False)",
+      "url": "https://github.com/advisories/GHSA-hhrp-gw25-jr43"
+    },
+    {
+      "id": "CVE-2026-59821",
+      "package": "litellm",
+      "severity": "Low",
+      "cvss": 0.0,
+      "published": "2026-07-22",
+      "summary": "LiteLLM: Custom Code Guardrails production endpoints bypass code safety checks",
+      "url": "https://github.com/advisories/GHSA-72m8-9m7m-h278"
+    },
+    {
+      "id": "CVE-2026-52870",
+      "package": "mcp",
+      "severity": "High",
+      "cvss": 7.6,
+      "published": "2026-07-16",
+      "summary": "MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks",
+      "url": "https://github.com/advisories/GHSA-hvrp-rf83-w775"
+    },
+    {
+      "id": "CVE-2026-52869",
+      "package": "mcp",
+      "severity": "High",
+      "cvss": 7.1,
+      "published": "2026-07-16",
+      "summary": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
+      "url": "https://github.com/advisories/GHSA-jpw9-pfvf-9f58"
+    },
+    {
+      "id": "CVE-2026-59950",
+      "package": "mcp",
+      "severity": "High",
+      "cvss": 0.0,
+      "published": "2026-07-16",
+      "summary": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
+      "url": "https://github.com/advisories/GHSA-vj7q-gjh5-988w"
+    },
+    {
+      "id": "CVE-2026-49119",
+      "package": "gradio",
+      "severity": "High",
+      "cvss": 7.5,
+      "published": "2026-07-01",
+      "summary": "Gradio FileExplorer preprocess path traversal allows files outside root_dir to reach callbacks",
+      "url": "https://github.com/advisories/GHSA-j36p-7w88-g82j"
+    },
+    {
+      "id": "CVE-2026-55443",
+      "package": "langchain",
+      "severity": "Medium",
+      "cvss": 5.1,
+      "published": "2026-06-16",
+      "summary": "LangChain: Path traversal and sandbox escape in LangChain file-search middleware and loaders",
+      "url": "https://github.com/advisories/GHSA-gr75-jv2w-4656"
+    },
+    {
+      "id": "CVE-2026-45833",
+      "package": "chromadb",
+      "severity": "Critical",
+      "cvss": 0.0,
+      "published": "2026-06-12",
+      "summary": "ChromaDB has a code injection vulnerability",
+      "url": "https://github.com/advisories/GHSA-36p7-vc44-83pf"
+    },
+    {
+      "id": "CVE-2026-45831",
+      "package": "chromadb",
+      "severity": "High",
+      "cvss": 8.8,
+      "published": "2026-06-12",
+      "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+      "url": "https://github.com/advisories/GHSA-xph7-9rjv-w5fr"
+    },
+    {
+      "id": "CVE-2026-45830",
+      "package": "chromadb",
+      "severity": "High",
+      "cvss": 8.8,
+      "published": "2026-06-12",
+      "summary": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection",
+      "url": "https://github.com/advisories/GHSA-2wm9-hf6c-p5cr"
+    }
+  ],
+  "research": [
+    {
+      "title": "Domain-Specific Attacks are Necessary for Measuring Agent Robustness",
+      "published": "2026-12-29",
+      "summary": "Agent capabilities are benchmarked across diverse tasks and harnesses for a holistic evaluation, yet agent robustness is still largely evaluated using general-purpose harmful-query benchmarks. Further, adversarial attacks are developed and ...",
+      "url": "http://arxiv.org/abs/2612.45896v1"
+    },
+    {
+      "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
+      "published": "2026-12-29",
+      "summary": "Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. This collaboration allows attacks to reach agents with broader permissions through me...",
+      "url": "http://arxiv.org/abs/2612.45723v1"
+    },
+    {
+      "title": "Provable Purchase: Verified Authorization and Evidence for Card Disputes",
+      "published": "2026-12-28",
+      "summary": "By the time a chargeback reaches an acquirer, the purchase may be weeks old, and the merchant has a short window to explain what happened using records scattered across checkout, payment processing, fulfillment and customer service systems....",
+      "url": "http://arxiv.org/abs/2612.45670v1"
+    },
+    {
+      "title": "GhostRepo: Benchmarking Repository Reconstruction from Coding-Agent Sessions",
+      "published": "2026-12-28",
+      "summary": "Cloud coding agents send directory listings, searches, and code from a private repository to an inference provider that can retain and link sessions. A repository's skeleton, its file paths and definition names, shows what a team is buildin...",
+      "url": "http://arxiv.org/abs/2612.45632v1"
+    },
+    {
+      "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
+      "published": "2026-12-28",
+      "summary": "LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous overreach. Policy guards may rely on...",
+      "url": "http://arxiv.org/abs/2612.45306v1"
+    },
+    {
+      "title": "EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences",
+      "published": "2026-12-28",
+      "summary": "Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank details yet fail to redirect a single payment because it misunderstands the organization's settlement r...",
+      "url": "http://arxiv.org/abs/2612.45258v1"
+    },
+    {
+      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+      "published": "2026-12-28",
+      "summary": "Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We pr...",
+      "url": "http://arxiv.org/abs/2612.45199v1"
+    },
+    {
+      "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+      "published": "2026-12-28",
+      "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-we...",
+      "url": "http://arxiv.org/abs/2612.45073v1"
+    }
+  ]
+}
