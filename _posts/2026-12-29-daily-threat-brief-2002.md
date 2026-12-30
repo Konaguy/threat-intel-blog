@@ -1,0 +1,58 @@
+---
+layout: post
+title: "Critical AI Agent RCE Under Attack, PaperCut Zero-Days Exploded, and CISA Expands KEV Catalog"
+date: 2026-12-30
+categories: [cisa-kev, vulnerabilities, ransomware, cloud-ai, ai-cybersecurity]
+---
+
+### Executive Summary
+The closing days of December 2026 have brought an aggressive wave of automated and zero-day attacks targeting both enterprise infrastructure and artificial intelligence ecosystems. Threat actors are actively exploiting a maximum-severity remote code execution flaw in ByteDance's UI-TARS AI agent framework alongside multiple zero-days in PaperCut print management software. Concurrently, major supply chain and cloud security breaches—including compromises at Ansible Galaxy, Citrix Cloud, and a targeted theft of Gemini 4 model code at Google—demonstrate an escalating focus on high-value AI artifacts and cloud management APIs.
+
+### Top 20 CISA KEV Vulnerability Breakdown
+
+| CVE ID | Vendor / Product | Criticality | Known Ransomware Use | Required Action | Remediation / Fix | Due Date |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [CVE-2026-161211](https://nvd.nist.gov/vuln/detail/CVE-2026-161211) | Validator / Nu.Validator | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://github.com/validator/validator/releases/tag/26.12.22) | 2027-01-01 |
+| [CVE-2026-52728](https://nvd.nist.gov/vuln/detail/CVE-2026-52728) | pluginsGLPI / GenericObject | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5) | 2027-01-01 |
+| [CVE-2020-15175](https://nvd.nist.gov/vuln/detail/CVE-2020-15175) | GLPI Project / Teclib GLPI | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp) | 2027-01-01 |
+| [CVE-2026-149358](https://nvd.nist.gov/vuln/detail/CVE-2026-149358) | CAREL / boss Supervisors | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://cmslr.carel.com/documents/d/global/202673_security_advisory) | 2027-01-01 |
+| [CVE-2026-152654](https://nvd.nist.gov/vuln/detail/CVE-2026-152654) | SonicWall / SMA1000 Appliances | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024) | 2026-12-31 |
+| [CVE-2026-139968](https://nvd.nist.gov/vuln/detail/CVE-2026-139968) | Six Apart / Movable Type | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html) | 2026-12-31 |
+| [CVE-2026-155261](https://nvd.nist.gov/vuln/detail/CVE-2026-155261) | Rocket Software / Rocket Terminal Emulator | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712) | 2026-12-31 |
+| [CVE-2026-156442](https://nvd.nist.gov/vuln/detail/CVE-2026-156442) | Quantum / CatDV | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv) | 2026-12-26 |
+| [CVE-2026-156441](https://nvd.nist.gov/vuln/detail/CVE-2026-156441) | Quantum / CatDV | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv) | 2026-12-26 |
+| [CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | Six Apart / Movable Type | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html) | 2026-12-26 |
+| [CVE-2026-144980](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) | Six Apart / Movable Type | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html) | 2026-12-26 |
+| [CVE-2026-138442](https://nvd.nist.gov/vuln/detail/CVE-2026-138442) | ServiceNow / ServiceNow AI Platform | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765) | 2026-12-25 |
+| [CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | Apple / iOS and iPadOS | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://support.apple.com/en-us/150281) | 2026-12-25 |
+| [CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) | Acronis / Acronis Backup | High | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://security-advisory.acronis.com/advisories/SEC-12765) | 2027-01-01 |
+| [CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) | Acronis / Acronis Backup | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://security-advisory.acronis.com/advisories/SEC-12778) | 2027-01-01 |
+| [CVE-2026-146888](https://nvd.nist.gov/vuln/detail/CVE-2026-146888) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146879](https://nvd.nist.gov/vuln/detail/CVE-2026-146879) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146868](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) | Mitel / MiCollab and MiVoice | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146859](https://nvd.nist.gov/vuln/detail/CVE-2026-146859) | Mitel / MiCollab | Critical | Unknown | Apply mitigations per vendor instructions and BOD 26-04. | [Apply Vendor Advisory Fix](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+| [CVE-2026-146857](https://nvd.nist.gov/vuln/detail/CVE-2026-146857) | Mitel / MiCollab | Critical | Unknown | API/SQLi patching per vendor guidance. | [Apply Vendor Advisory Fix](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) | 2026-12-21 |
+
+### Breaking Threat News
+
+* **Hackers Exploit Critical RCE in ByteDance UI-TARS AI Agent:** A CVSS 10.0 vulnerability ([CVE-2026-81735](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html)) allowing unauthenticated command execution is actively exploited in the wild, impacting unpatched deployments and npm packages.
+* **Google Confirms Christmas Day Theft of Gemini 4 Model Code:** Attackers compromised a standalone cloud testing environment using stolen employee credentials, exfiltrating code copies of Gemini 4 Hydrogen and Carbon models ([BleepingComputer](https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/)).
+* **PaperCut Rushed Patches for Chained Zero-Day Exploits:** PaperCut released emergency updates addressing seven vulnerabilities—including two critical flaws—actively chained by threat actors against internet-exposed print management servers ([The Hacker News](https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html)).
+* **Ansible Galaxy Compromised to Harvest GitHub OAuth Tokens:** Red Hat took Ansible Galaxy offline after attackers uploaded malicious collections designed to query the platform's database and steal user API tokens ([BleepingComputer](https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/)).
+* **Citrix Endpoint Management Breach Exposes Cloud Data and API Keys:** Attackers breached Citrix's cloud management service on Christmas Eve, forcing the vendor to urge all customers to immediately rotate configured credentials and API keys ([The Hacker News](https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html)).
+* **Anthropic Removes Intrusive Claude Code Fingerprinting Module:** Anthropic confirmed the removal of a quiet device-fingerprinting test embedded in Claude Desktop and mobile apps, committing to purge all collected telemetry data ([The Hacker News](https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html)).
+* **New "BunkerBuster" Linux Kernel IPv6 Firewall Bypass Discovered:** Tracked as CVE-2026-157642, the flaw allows external IPv6 traffic to reach internal services (such as SSH) that are explicitly blocked by host-level firewall rules ([The Hacker News](https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html)).
+
+### Defender Takeaways
+* **Prioritize Autonomous Agent Boundaries:** Treat AI agent frameworks (such as UI-TARS) as critical attack surfaces; isolate execution environments with strict network egress controls and zero-trust service accounts.
+* **Aggressive Credential Rotation Post-Cloud Breaches:** Following supply chain and cloud incidents at Citrix and Ansible Galaxy, security teams must audit and rotate all stored API tokens, OAuth credentials, and service keys immediately.
+* **Enforce Rapid Patching for Active KEVs:** Comply with CISA’s urgent deadlines for SonicWall, Movable Type, and Rocket Software vulnerabilities, ensuring exposed management interfaces are moved behind VPNs or zero-trust access proxies.
+
+### AI & Agentic Threat Deep Dive
+
+* **MITRE ATLAS Mapping:** AML.T0043 (Craft Adversarial Data) / AML.T0015 (Evade or Exploit LLM-integrated Application).
+* **OWASP Top 10 for LLM/Agentic Apps:** LLM01: Prompt Injection & LLM06: Excessive Agency.
+* **Technical Attack Vector:** The active exploitation of ByteDance UI-TARS (CVE-2026-81735) stems from a missing authentication flaw for critical operational functions within the agent framework. Autonomous and semi-autonomous agents often run with expansive OS-level permissions to read screens, execute CLI commands, and manipulate files. Attackers supply malicious payloads or malicious prompts that bypass interface boundaries, enabling unauthenticated remote command execution directly in the host context of the running agent.
+* **Concrete Engineering Mitigations:**
+  1. **Strict Tool-Call Sandboxing:** Execute agent tool integrations (such as code interpreters, browser drivers, and shell runners) within ephemeral, resource-constrained containers (e.g., gVisor or Docker sandboxes) with zero persistent access to the host file system.
+  2. **Non-Human Identity (NHI) Least Privilege:** Enforce strict permission boundaries on agent runtime credentials, ensuring that API keys and service accounts used by LLM agents possess read-only or highly scoped access to external resources, strictly prohibiting root or administrative execution capabilities.
