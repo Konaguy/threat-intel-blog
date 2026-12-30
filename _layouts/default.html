@@ -115,6 +115,8 @@
       }
     }
   </style>
+  <meta name="robots" content="noai, noimageai">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
   <header class="dr-header">
@@ -210,6 +212,34 @@
     }
   }, {passive:true});
 })();
+</script>
+
+
+<!-- Hardening: Selective Copy Deterrence & Source Watermark -->
+<style id="tb-sec-hardening">
+  article p, article li, .rb-excerpt, .post-content p, .post-content li {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+  }
+  pre, code, input, textarea, .ai-code {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    user-select: text !important;
+  }
+</style>
+<script>
+  document.addEventListener("copy", function (e) {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    const node = sel.anchorNode && sel.anchorNode.parentElement;
+    if (node && node.closest("pre, code, .ai-code, input, textarea")) return;
+    const text = sel.toString();
+    if (text.length > 40 && e.clipboardData) {
+      e.preventDefault();
+      e.clipboardData.setData("text/plain", text + "\n\n— Source: THREATBRIEF (" + window.location.href + ") | All Rights Reserved");
+    }
+  });
 </script>
 
 </body>
