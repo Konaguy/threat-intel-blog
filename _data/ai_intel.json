@@ -1,5 +1,5 @@
 {
-  "last_updated": "December 30, 2026 18:54 UTC",
+  "last_updated": "December 31, 2026 19:17 UTC",
   "cve_count": 35,
   "research_count": 8,
   "cves": [
@@ -321,52 +321,52 @@
   ],
   "research": [
     {
-      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
-      "published": "2026-12-29",
-      "summary": "Multi-tenant agent memory systems face a security property distinct from cross-tenant leakage: even when access control is enforced and every retrieved fragment carries valid provenance to a real record in a real tenant, the agent's downstr...",
-      "url": "http://arxiv.org/abs/2612.46914v1"
+      "title": "Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit",
+      "published": "2026-12-30",
+      "summary": "When no roadside unit is in reach, connected vehicles that detect misbehavior have to warn each other directly over V2V, and each receiver must decide whether to relay the warning. An in-vehicle design can give detection and forwarding to o...",
+      "url": "http://arxiv.org/abs/2612.48833v1"
     },
     {
-      "title": "Certify What You Do Not Measure: Audited Drift Certificates for Prompt-Editing Agents",
-      "published": "2026-12-29",
-      "summary": "Self-improving agents rewrite their own prompts or code, and an edit can change behaviour that no test covers. For example, a model that rewrites its own news-classifier prompt is checked on fixed clean articles, but an edit may silently ch...",
-      "url": "http://arxiv.org/abs/2612.46720v1"
+      "title": "EPA: Extensible Post-Quantum Authorization",
+      "published": "2026-12-30",
+      "summary": "Multi-agent workflows require agents to transfer restricted authority while preserving verifiable authorization across successive handoffs. In post-quantum settings, signatures and public keys can substantially increase the evidence accumul...",
+      "url": "http://arxiv.org/abs/2612.48789v1"
     },
     {
-      "title": "MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis",
-      "published": "2026-12-29",
-      "summary": "Model Context Protocol (MCP) connects AI agents to external systems, but vulnerabilities in otherwise trusted server code can expose sensitive operations to untrusted inputs. Detecting such flaws is challenging because inputs arrive through...",
-      "url": "http://arxiv.org/abs/2612.46434v1"
+      "title": "SACT: Selective Authorization for Cooperative agenTs",
+      "published": "2026-12-30",
+      "summary": "Multi-step agentic workflows may require authorization to evolve as participants restrict permissions and incorporate information produced at runtime. Such evolution should remain verifiable without repeated issuer interaction, while suppor...",
+      "url": "http://arxiv.org/abs/2612.48687v1"
     },
     {
-      "title": "Anonymous Authorization and Multilevel Delegation for Autonomous Agents",
-      "published": "2026-12-29",
-      "summary": "When delegating tasks, autonomous agents must grant only permissions they hold and conserve a shared budget across branches. To protect privacy, an independent service must validate the prior grant, check each delegation's scope and budget ...",
-      "url": "http://arxiv.org/abs/2612.46407v1"
+      "title": "Ask Only When the Evidence Cannot Decide: Entailment-Gated Authorization for Delegated Purchasing Agents",
+      "published": "2026-12-30",
+      "summary": "A site can drain a purchasing agent's budget without lying: it recommends an upgrade, then the way back, each for a fee. Existing protections admit losing changes or let sites decide how often users are asked. For fixed valuations additive ...",
+      "url": "http://arxiv.org/abs/2612.48523v1"
     },
     {
-      "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
-      "published": "2026-12-29",
-      "summary": "Detect-then-remove defenses protect language model agents from indirect prompt injection by stripping suspicious spans from untrusted tool outputs. These spans can also contain facts essential to the task. We show how this overlap turns san...",
-      "url": "http://arxiv.org/abs/2612.46389v1"
+      "title": "Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication",
+      "published": "2026-12-30",
+      "summary": "Autonomous AI agents increasingly act as independent principals, invoking tools and delegating tasks to other agents without a human confirming each step. Before an agent acts on another's request, it must establish who is calling. In the A...",
+      "url": "http://arxiv.org/abs/2612.48473v1"
     },
     {
-      "title": "CanaryIPI: Turning Model Susceptibility into a Defense against Visual Indirect Prompt Injection",
-      "published": "2026-12-29",
-      "summary": "Applications built on Vision-Language Models (VLMs) often rely on untrusted external images to support user tasks, making them vulnerable to visual indirect prompt injection (IPI), in which malicious instructions embedded in images may hija...",
-      "url": "http://arxiv.org/abs/2612.46006v1"
+      "title": "Contrastive Strategy Geometry,Soft-Prompt Conditioning, and Fail-Closed Routing for Multilingual Jailbreak Defense",
+      "published": "2026-12-30",
+      "summary": "Persuasive jailbreaks in Indic languages exploit cross-lingual alignment gaps using social engineering frames. For LingualSafety 1.0 (ICON 2026) under the Qwen/Qwen3-8B backbone constraint across English, Hindi, Bengali, Marathi, and Punjab...",
+      "url": "http://arxiv.org/abs/2612.48416v1"
     },
     {
-      "title": "Domain-Specific Attacks are Necessary for Measuring Agent Robustness",
-      "published": "2026-12-29",
-      "summary": "Agent capabilities are benchmarked across diverse tasks and harnesses for a holistic evaluation, yet agent robustness is still largely evaluated using general-purpose harmful-query benchmarks. Further, adversarial attacks are developed and ...",
-      "url": "http://arxiv.org/abs/2612.45896v1"
+      "title": "When Does a Tool-Using Agent Probe Again? A Falsifiable Black-Box Test of Circuit-Breaker Behavior in a Single-Configuration Pilot",
+      "published": "2026-12-30",
+      "summary": "When a primary tool fails, engineers often wrap it in a Circuit Breaker: routing traffic to a fallback during cooldown, issuing one half-open probe once recovery is plausible, and restoring or re-opening the service from the probe outcome. ...",
+      "url": "http://arxiv.org/abs/2612.48064v1"
     },
     {
-      "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
-      "published": "2026-12-29",
-      "summary": "Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. This collaboration allows attacks to reach agents with broader permissions through me...",
-      "url": "http://arxiv.org/abs/2612.45723v1"
+      "title": "CryptoArena: Benchmarking Autonomous Cryptographic Engineering and Analysis for LLM Coding Agents",
+      "published": "2026-12-30",
+      "summary": "LLM coding agents have made rapid progress on general software engineering, yet their ability to autonomously write reliable cryptographic code remains under-evaluated. Unlike ordinary software, a single subtle oversight in a cryptographic ...",
+      "url": "http://arxiv.org/abs/2612.47960v1"
     }
   ]
 }
