@@ -7,11 +7,16 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-HEADERS = {"User-Agent": "THREATBRIEF-AutoPublisher/1.0"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+}
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 RSS_FEEDS = [
-    ("BleepingComputer", "https://www.bleepingcomputer.com/feed/"),
     ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews"),
+    ("SecurityWeek", "https://www.securityweek.com/feed/"),
+    ("Dark Reading", "https://www.darkreading.com/rss.xml"),
+    ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
+    ("SANS ISC", "https://isc.sans.edu/rssfeed_full.xml"),
 ]
 MAX_ARTICLES = 4
 
@@ -53,11 +58,11 @@ def get_existing_slugs():
 def build_articles():
     candidates = []
 
-    # 1. Pull latest CISA KEV addition as Article #1
+    # 1. Pull latest CISA KEV additions
     try:
         kev = json.loads(fetch_text(CISA_KEV_URL))
         vulns = sorted(kev.get("vulnerabilities", []), key=lambda x: x.get("dateAdded", ""), reverse=True)
-        for v in vulns[:2]:
+        for v in vulns[:3]:
             cve = v.get("cveID", "CVE")
             vendor = v.get("vendorProject", "")
             product = v.get("product", "")
@@ -85,20 +90,22 @@ def build_articles():
     except Exception as e:
         print(f"WARN: CISA KEV fetch skipped ({e})")
 
-    # 2. Pull latest cybersecurity news from RSS feeds
+    # 2. Pull latest cybersecurity news across 5 RSS feeds
     for source_name, feed_url in RSS_FEEDS:
         try:
             root = ET.fromstring(fetch_text(feed_url))
-            for item in root.findall(".//item")[:5]:
+            items = root.findall(".//item")[:15]
+            for item in items:
                 title = clean_html(item.findtext("title", ""))
                 link = (item.findtext("link") or "").strip()
                 desc = clean_html(item.findtext("description", ""))
                 if not title or not link:
                     continue
                 cats = classify(f"{title} {desc}")
+                summary = desc[:500] + ("..." if len(desc) > 500 else "")
                 body = (
                     f"## Threat Summary\n\n"
-                    f"{desc}\n\n"
+                    f"{summary or 'New cybersecurity reporting published by ' + source_name + '.'}\n\n"
                     f"## Defender Takeaways\n\n"
                     f"* Review exposure across affected platforms, endpoints, or identity providers.\n"
                     f"* Hunt for associated indicators and verify patching/MFA enforcement.\n"
@@ -136,7 +143,7 @@ def main():
             f"---\n"
             f"layout: post\n"
             f"title: \"{safe_title}\"\n"
-            f"date: {today} 08:0{created}:00 -0500\n"
+            f"date: {today} 00:0{created}:00 +0000\n"
             f"categories: {cats}\n"
             f"---\n\n"
             f"{art['body']}"
