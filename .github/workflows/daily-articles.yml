@@ -1,0 +1,36 @@
+name: Publish Daily Multi-Article Threat Briefings
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-articles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate 4 standalone threat articles
+        run: python3 scripts/generate_daily_articles.py
+
+      - name: Commit and push new articles
+        run: |
+          if [ -n "$(git status --porcelain _posts/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add _posts/
+            git commit -m "Auto-publish daily standalone threat intelligence articles"
+            git push
+          else
+            echo "No new unique articles to publish today."
+          fi
